@@ -20,7 +20,7 @@
 
 ## Skills
 
-- [Skills](https://mhtamim136.vercel.app/#skills): C, C++, Java, C#, JavaScript, R, PHP, .NET Framework, HTML5, CSS3, MySQL, SQL Server, Oracle DB, PostgreSQL, OOP, DSA.
+- [Skills](https://mhtamim136.vercel.app/#skills): C, C++, Java, C#, JavaScript, R, PHP, .NET Framework, HTML5, CSS3, MySQL, SQL Server, Oracle DB, PostgreSQL, OOP, DSA, Problem Solving, Java Swing, OpenGL, Machine Learning.
 
 ## Experience
 

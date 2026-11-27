@@ -28,8 +28,9 @@ export const portfolio = {
     languages: ['C', 'C++', 'Java', 'C#', 'JavaScript', 'R', 'PHP'],
     frontend: ['HTML5', 'CSS3'],
     backend: ['PHP', '.NET Framework'],
+    desktop: ['Java Swing', 'OpenGL'],
     database: ['MySQL', 'SQL Server', 'Oracle DB', 'PostgreSQL'],
-    concepts: ['OOP', 'DSA', 'Problem Solving'],
+    concepts: ['OOP', 'DSA', 'Problem Solving', 'Machine Learning'],
   },
 
   /* Curated case-study data, restored from the pre-port backup

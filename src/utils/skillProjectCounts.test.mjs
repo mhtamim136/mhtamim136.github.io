@@ -63,7 +63,8 @@ test('getRepoKeys: languages + topics, C++ language and cpp topic collapse', () 
   });
   assert.ok(keys.has('python'));
   assert.ok(keys.has('cpp'));
-  assert.ok(keys.has('machine-learning'));
+  /* 'machine-learning' canonicalizes to the spaced skill key. */
+  assert.ok(keys.has('machine learning'));
   assert.equal([...keys].filter((k) => k === 'cpp').length, 1);
 });
 
@@ -91,6 +92,24 @@ test('countReposForSkill: counts by language and by topic', () => {
   assert.equal(countReposForSkill('Java', repos), 1);
   assert.equal(countReposForSkill('React', repos), 1);
   assert.equal(countReposForSkill('Go', repos), 0);
+});
+
+test('normalizeKey: Java Swing / OpenGL / Machine Learning topic forms count', () => {
+  /* ItFirmHub carries topic 'swing'; 2D-City carries 'opengl';
+     r-twitter-sentiment carries 'machine-learning'. Each new skill
+     must count its project (1) so its pill is clickable. */
+  assert.equal(normalizeKey('java-swing'), 'java swing');
+  assert.equal(normalizeKey('swing'), 'java swing');
+  assert.equal(normalizeKey('machine-learning'), 'machine learning');
+  assert.equal(normalizeKey('opengl'), 'opengl');
+  const repos = [
+    { name: 'ItFirmHub', languages: ['Java'], topics: ['swing'] },
+    { name: '2D-City-Disaster-Simulation-OpenGL', languages: ['C', 'C++'], topics: ['opengl'] },
+    { name: 'r-twitter-sentiment-noise-robustness', languages: ['R'], topics: ['machine-learning'] },
+  ];
+  assert.equal(countReposForSkill('Java Swing', repos), 1);
+  assert.equal(countReposForSkill('OpenGL', repos), 1);
+  assert.equal(countReposForSkill('Machine Learning', repos), 1);
 });
 
 test('countReposForSkill: C++ and C count separately', () => {

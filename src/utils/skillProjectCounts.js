@@ -56,6 +56,14 @@ export const SKILL_KEY_ALIASES = {
   'c#': 'csharp',
   'node.js': 'nodejs',
   'express.js': 'express',
+  /* Skills whose display names contain a space: GitHub topics use
+     hyphens or a single word, so 'java-swing' / 'swing' (ItFirmHub)
+     and 'machine-learning' (r-twitter-sentiment) must map to the
+     spaced canonical keys. 'opengl' needs no alias — it lowercases
+     to itself. */
+  'java-swing': 'java swing',
+  swing: 'java swing',
+  'machine-learning': 'machine learning',
 };
 
 /** Canonical key for a skill display name, a repo language, or a repo topic. */

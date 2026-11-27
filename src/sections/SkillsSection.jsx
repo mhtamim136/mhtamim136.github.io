@@ -13,6 +13,7 @@ const labels = {
   languages: 'Languages',
   frontend: 'Frontend',
   backend: 'Backend',
+  desktop: 'Desktop & Graphics',
   database: 'Database',
   concepts: 'Concepts',
 };
