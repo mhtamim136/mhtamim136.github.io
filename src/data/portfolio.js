@@ -102,7 +102,7 @@ export const portfolio = {
 
   experience: [
     {
-      role: 'CSE Student | Aspiring Software Developer',
+      role: 'CSE Student',
       company: 'AIUB',
       duration: 'Present',
       points: [
