@@ -25,9 +25,9 @@ export const portfolio = {
   highlightedSkills: ['C', 'C++', 'Java', 'C#', 'JavaScript', 'PHP'],
 
   skills: {
-    languages: ['C', 'C++', 'Java', 'C#', 'JavaScript', 'R'],
+    languages: ['C', 'C++', 'Java', 'C#', 'JavaScript', 'R', 'PHP'],
     frontend: ['HTML5', 'CSS3'],
-    backend: ['PHP', '.NET Framework'],
+    backend: ['.NET Framework'],
     database: ['MySQL', 'SQL Server', 'Oracle DB', 'PostgreSQL'],
     concepts: ['OOP', 'DSA', 'Problem Solving'],
   },
