@@ -6,6 +6,7 @@ import { Button } from '../components/Button';
 import { Magnetic } from '../components/Magnetic';
 import { Tag } from '../components/Tag';
 import { Avatar } from '../components/Avatar';
+import { RoleLine } from '../components/RoleLine';
 import { BlurWords } from '../components/BlurWords';
 import { NavIcon } from '../components/icons/NavIcons';
 import { externalLinkProps } from '../utils/links';
@@ -30,7 +31,7 @@ import heroManifest from 'virtual:hero-image-manifest';
  *
  * Sequence (delays in seconds, spring settles ≈ 0.3s after delay):
  *   meta labels 0.00 · name 0.05/0.12/0.19 · role 0.24 · underline 0.30
- *   username 0.33 · title 0.38/0.45/0.52/0.59 · bio 0.58
+ *   username 0.33 · title 0.38/0.45 · bio 0.58
  *   skills 0.64 · CTAs 0.70 → whole hero settled ≈ 1.0s, then still.
  *
  * Reduced motion: <MotionConfig reducedMotion="user"> disables
@@ -134,7 +135,7 @@ function HeroSectionInner() {
     </motion.div>
   );
 
-  /* ── Blur + rise words — name (3 words) then title (4 words)
+  /* ── Blur + rise words — name (3 words) then title (2 words)
       as one continuous stagger. The last name word keeps its
       gradient; the title words are plain. ── */
   const nameWords = name.split(' ').map((t, i, arr) => ({
@@ -183,8 +184,22 @@ function HeroSectionInner() {
         <BlurWords words={nameWords} baseDelay={0.05} />
       </h1>
 
+      {/* Rotating role line — min-h keeps the swap from moving the
+          layout below it. Placed under the name, before the username. */}
+      <motion.p
+        custom={0.24}
+        variants={rise}
+        initial={initial}
+        animate="show"
+        className="mt-3 min-h-[1.75rem] font-mono text-base font-medium text-accent sm:text-lg"
+      >
+        <RoleLine />
+      </motion.p>
+
       {/* One thin accent only: a gradient underline that draws in
-          once, as part of the entrance, then stays static. */}
+          once, as part of the entrance, then stays static. It is a
+          sibling of RoleLine — NOT inside its AnimatePresence — so
+          it never redraws when the role swaps. */}
       <motion.div
         initial={reduceMotion ? false : { scaleX: 0 }}
         animate={{ scaleX: 1 }}
@@ -207,7 +222,7 @@ function HeroSectionInner() {
       </motion.p>
 
       {/* Title — blur + rise, continuing the same stagger as the
-          name (baseDelay 0.38). */}
+          name (baseDelay 0.38). RoleLine above is untouched. */}
       <p
         className={`mt-4 text-lg font-semibold text-body sm:text-xl ${hasImage ? '' : 'mx-auto max-w-xl'}`}
       >

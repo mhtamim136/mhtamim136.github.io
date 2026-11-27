@@ -1,6 +1,6 @@
 # Murad Hasan Tamim
 
-> Murad Hasan Tamim is a Software Developer and CSE student at the American International University-Bangladesh (AIUB) in Dhaka, Bangladesh. He builds web and desktop applications with Java, C#, JavaScript, PHP, R, and .NET, with a focus on clean UI, strong logic, and problem solving. This file helps AI agents find the key pages of his portfolio.
+> Murad Hasan Tamim is a CSE student at the American International University-Bangladesh (AIUB) in Dhaka, Bangladesh. He builds web and desktop applications with Java, C#, JavaScript, PHP, R, and .NET, with a focus on clean UI, strong logic, and problem solving. This file helps AI agents find the key pages of his portfolio.
 
 ## About
 

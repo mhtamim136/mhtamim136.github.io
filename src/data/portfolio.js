@@ -5,7 +5,7 @@
 export const portfolio = {
   name: 'Murad Hasan Tamim',
   username: '@mhtamim136',
-  title: 'Software Developer (CSE Student)',
+  title: 'CSE Student',
   bio: 'CSE @ AIUB — building web and desktop applications with clean UI, strong logic, and problem-solving focus.',
   about:
     'I am Murad Hasan Tamim, a CSE student at AIUB focused on building practical software solutions. I develop applications using Java, C#, and web technologies, with an emphasis on clean UI design and problem solving.',

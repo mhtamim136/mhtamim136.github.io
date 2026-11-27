@@ -17,7 +17,7 @@ import { motion, useReducedMotion } from 'framer-motion';
  * box keeps its height and the caret after it never moves.
  *
  * The word sits in a fixed-width box sized to the longest role
- * ('Software Developer', 18 chars). The line is font-mono, so 1ch
+ * ('Student Researcher', 18 chars). The line is font-mono, so 1ch
  * is exactly one character wide and min-w-[18ch] fits every role
  * with no clipping. The box never changes width, so the blinking
  * caret after it never moves and nothing around the line reflows.
@@ -33,7 +33,7 @@ import { motion, useReducedMotion } from 'framer-motion';
  * - No typewriter effect: whole words swap, never one character
  *   at a time.
  */
-const ROLES = ['Software Developer'];
+const ROLES = ['Student Researcher', 'Quick Learner'];
 
 /* One smooth swap beat — expo-out, the site's existing ease. */
 const SWAP = { duration: 0.35, ease: [0.22, 1, 0.36, 1] };
