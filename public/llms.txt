@@ -1,6 +1,6 @@
 # Murad Hasan Tamim
 
-> Murad Hasan Tamim is a Software Developer and CSE student at the American International University-Bangladesh (AIUB) in Dhaka, Bangladesh. He builds web and desktop applications with Java, C#, JavaScript, React, and Node.js, with a focus on clean UI, strong logic, and problem solving. This file helps AI agents find the key pages of his portfolio.
+> Murad Hasan Tamim is a Software Developer and CSE student at the American International University-Bangladesh (AIUB) in Dhaka, Bangladesh. He builds web and desktop applications with Java, C#, JavaScript, PHP, R, and .NET, with a focus on clean UI, strong logic, and problem solving. This file helps AI agents find the key pages of his portfolio.
 
 ## About
 
@@ -20,15 +20,15 @@
 
 ## Skills
 
-- [Skills](https://mhtamim136.vercel.app/#skills): C++, Java, C#, JavaScript, React, Node.js, Tailwind CSS, MySQL, SQL Server, Oracle DB, OOP, DSA.
+- [Skills](https://mhtamim136.vercel.app/#skills): C, C++, Java, C#, JavaScript, R, PHP, .NET Framework, HTML5, CSS3, MySQL, SQL Server, Oracle DB, PostgreSQL, OOP, DSA.
 
 ## Experience
 
-- [Experience](https://mhtamim136.vercel.app/#experience): CSE student at AIUB, building full applications with Java, C#, React, and Tailwind, plus Oracle DB and SQL work.
+- [Experience](https://mhtamim136.vercel.app/#experience): CSE student at AIUB, building full applications with Java, C#, and web technologies (HTML, CSS, JavaScript, PHP), plus Oracle DB and SQL work.
 
 ## Services
 
-- [Services](https://mhtamim136.vercel.app/#services): Web interfaces (React, Tailwind), desktop applications (Java Swing, C# Windows Forms), database and data handling, problem solving.
+- [Services](https://mhtamim136.vercel.app/#services): Web interfaces (HTML, CSS, JavaScript), desktop applications (Java Swing, C# Windows Forms), database and data handling, problem solving.
 
 ## Contact
 

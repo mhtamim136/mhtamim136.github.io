@@ -29,6 +29,25 @@ test('normalizeKey: C++ and C stay distinct (never strip to one key)', () => {
   assert.notEqual(normalizeKey('C++'), normalizeKey('C'));
 });
 
+test('normalizeKey: .NET Framework, PostgreSQL, R canonicalize', () => {
+  assert.equal(normalizeKey('.NET Framework'), 'dotnet');
+  assert.equal(normalizeKey('dot-net'), 'dotnet');
+  assert.equal(normalizeKey('postgres'), 'postgresql');
+  assert.equal(normalizeKey('PostgreSQL'), 'postgresql');
+  assert.equal(normalizeKey('R'), 'r');
+});
+
+test('countReposForSkill: .NET Framework counts dotnet topics; PostgreSQL counts postgres topics', () => {
+  const repos = [
+    { name: 'a', languages: ['C#'], topics: ['dotnet'] },
+    { name: 'b', languages: [], topics: ['postgres'] },
+    { name: 'c', languages: [], topics: ['postgresql'] },
+  ];
+  assert.equal(countReposForSkill('.NET Framework', repos), 1);
+  assert.equal(countReposForSkill('PostgreSQL', repos), 2);
+  assert.equal(countReposForSkill('R', [{ name: 'd', languages: ['R'] }]), 1);
+});
+
 test('normalizeKey: plain names lowercase + trim; non-strings are empty', () => {
   assert.equal(normalizeKey('Python'), 'python');
   assert.equal(normalizeKey('  React  '), 'react');

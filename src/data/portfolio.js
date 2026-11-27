@@ -22,13 +22,13 @@ export const portfolio = {
   githubProfile: 'https://github.com/mhtamim136',
 
   /** Shown in hero and emphasized in the skills area */
-  highlightedSkills: ['C++', 'Java', 'C#', 'JavaScript', 'React', 'Node.js'],
+  highlightedSkills: ['C', 'C++', 'Java', 'C#', 'JavaScript', 'PHP'],
 
   skills: {
-    languages: ['C++', 'Java', 'C#', 'JavaScript'],
-    frontend: ['HTML5', 'CSS3', 'React', 'Tailwind CSS'],
-    backend: ['Node.js', 'Express.js', 'PHP'],
-    database: ['MySQL', 'SQL Server', 'Oracle DB'],
+    languages: ['C', 'C++', 'Java', 'C#', 'JavaScript', 'R'],
+    frontend: ['HTML5', 'CSS3'],
+    backend: ['PHP', '.NET Framework'],
+    database: ['MySQL', 'SQL Server', 'Oracle DB', 'PostgreSQL'],
     concepts: ['OOP', 'DSA', 'Problem Solving'],
   },
 
@@ -107,7 +107,7 @@ export const portfolio = {
       duration: 'Present',
       points: [
         'Building a strong foundation in data structures, object-oriented programming, and software engineering',
-        'Developing full applications using Java, C#, and web technologies (React, Tailwind)',
+        'Developing full applications using Java, C#, and web technologies (HTML, CSS, JavaScript, PHP)',
         'Designing responsive user interfaces and implementing file-based data persistence',
         'Working with databases including Oracle DB and SQL for data management',
         'Applying problem-solving skills to real-world academic and personal projects',
@@ -186,7 +186,7 @@ export const portfolio = {
     {
       title: 'Web interfaces',
       description:
-        'Responsive and user-friendly interfaces built with React and Tailwind, focusing on clean design, usability, and performance.',
+        'Responsive and user-friendly interfaces built with HTML, CSS, and JavaScript, focusing on clean design, usability, and performance.',
       icon: 'layout',
     },
     {

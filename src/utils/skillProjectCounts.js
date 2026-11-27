@@ -38,6 +38,12 @@ export const SKILL_KEY_ALIASES = {
   MySQL: 'mysql',
   'SQL Server': 'sqlserver',
   'Oracle DB': 'oracle',
+  '.NET Framework': 'dotnet',
+  /* Repo-side topic forms (C3): 'dot-net' for .NET, 'postgres'
+     for PostgreSQL — GitHub topics are lowercase + hyphens, and
+     'postgres' is the common short topic for PostgreSQL repos. */
+  'dot-net': 'dotnet',
+  postgres: 'postgresql',
   /* Hyphenated / dotted GitHub topic forms (C3): topics are
      lowercase with hyphens, so 'sql-server' / 'tailwind-css' must
      map to the same keys as the display names. 'c++' / 'c#' /
