@@ -17,6 +17,7 @@ export const portfolio = {
     'Computer Vision',
     'Data Mining & Warehousing',
     '.NET',
+    'Postman',
   ],
   resumeLink: '/Resume/Resume-MHTamim.pdf',
   githubProfile: 'https://github.com/mhtamim136',
@@ -31,6 +32,17 @@ export const portfolio = {
     desktop: ['Java Swing', 'OpenGL'],
     database: ['MySQL', 'SQL Server', 'Oracle DB', 'PostgreSQL'],
     concepts: ['OOP', 'DSA', 'Problem Solving', 'Machine Learning'],
+  },
+
+  /* Tools beyond code — rendered as a slim strip under the Skills
+     grid (plain pills: no project counts, no filter). Grouped so the
+     categories carry the meaning; a flat list would mix Arduino with
+     LaTeX and say nothing. No IDEs here on purpose: the skill is the
+     language, not the editor. */
+  tools: {
+    devDeploy: ['Git & GitHub', 'Vercel'],
+    dataDocs: ['RStudio', 'LaTeX'],
+    hardware: ['Arduino', 'Multisim', 'Proteus'],
   },
 
   /* Curated case-study data, restored from the pre-port backup

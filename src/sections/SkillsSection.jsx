@@ -18,8 +18,14 @@ const labels = {
   concepts: 'Concepts',
 };
 
+const toolLabels = {
+  devDeploy: 'Dev & Deploy',
+  dataDocs: 'Data & Docs',
+  hardware: 'Hardware & Simulation',
+};
+
 function SkillsSectionInner({ repos, activeFilter, onFilterChange }) {
-  const { skills, highlightedSkills } = portfolio;
+  const { skills, highlightedSkills, tools } = portfolio;
   const highlightSet = new Set(highlightedSkills);
   const reduceMotion = useReducedMotion() ?? false;
   /* Fine pointer only — same gate as Services/Projects: a touch
@@ -129,6 +135,39 @@ function SkillsSectionInner({ repos, activeFilter, onFilterChange }) {
           </motion.div>
         ))}
       </div>
+      {/* Tools strip — same pill language as Skills, but plain pills:
+          tools carry no project counts and never filter. One full-width
+          card so the grid above stays 3+3; a 7th grid card would leave
+          a lone card on the last row. */}
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-30px' }}
+        transition={{ duration: 0.35 }}
+        className="mt-4"
+      >
+        <Card className="p-5 sm:p-6">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-accent/65">
+            Tools
+          </h3>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {Object.entries(tools).map(([key, items]) => (
+              <div key={key}>
+                <p className="text-xs font-medium uppercase tracking-wider text-muted-dim">
+                  {toolLabels[key] ?? key}
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {items.map((tool) => (
+                    <li key={tool}>
+                      <Tag>{tool}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </motion.div>
     </SectionWrapper>
   );
 }

@@ -22,6 +22,8 @@
 
 - [Skills](https://mhtamim136.vercel.app/#skills): C, C++, Java, C#, JavaScript, R, PHP, .NET Framework, HTML5, CSS3, MySQL, SQL Server, Oracle DB, PostgreSQL, OOP, DSA, Problem Solving, Java Swing, OpenGL, Machine Learning.
 
+- [Tools](https://mhtamim136.vercel.app/#skills): Git & GitHub, Vercel, RStudio, LaTeX, Arduino, Multisim, Proteus.
+
 ## Experience
 
 - [Experience](https://mhtamim136.vercel.app/#experience): CSE student at AIUB, building full applications with Java, C#, and web technologies (HTML, CSS, JavaScript, PHP), plus Oracle DB and SQL work.
