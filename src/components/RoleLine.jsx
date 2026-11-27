@@ -33,7 +33,7 @@ import { motion, useReducedMotion } from 'framer-motion';
  * - No typewriter effect: whole words swap, never one character
  *   at a time.
  */
-const ROLES = ['Software Developer', 'Java Developer', 'C# Developer'];
+const ROLES = ['Software Developer'];
 
 /* One smooth swap beat — expo-out, the site's existing ease. */
 const SWAP = { duration: 0.35, ease: [0.22, 1, 0.36, 1] };

@@ -6,7 +6,6 @@ import { Button } from '../components/Button';
 import { Magnetic } from '../components/Magnetic';
 import { Tag } from '../components/Tag';
 import { Avatar } from '../components/Avatar';
-import { RoleLine } from '../components/RoleLine';
 import { BlurWords } from '../components/BlurWords';
 import { NavIcon } from '../components/icons/NavIcons';
 import { externalLinkProps } from '../utils/links';
@@ -184,22 +183,8 @@ function HeroSectionInner() {
         <BlurWords words={nameWords} baseDelay={0.05} />
       </h1>
 
-      {/* Rotating role line — min-h keeps the swap from moving the
-          layout below it. Placed under the name, before the username. */}
-      <motion.p
-        custom={0.24}
-        variants={rise}
-        initial={initial}
-        animate="show"
-        className="mt-3 min-h-[1.75rem] font-mono text-base font-medium text-accent sm:text-lg"
-      >
-        <RoleLine />
-      </motion.p>
-
       {/* One thin accent only: a gradient underline that draws in
-          once, as part of the entrance, then stays static. It is a
-          sibling of RoleLine — NOT inside its AnimatePresence — so
-          it never redraws when the role swaps. */}
+          once, as part of the entrance, then stays static. */}
       <motion.div
         initial={reduceMotion ? false : { scaleX: 0 }}
         animate={{ scaleX: 1 }}
@@ -222,7 +207,7 @@ function HeroSectionInner() {
       </motion.p>
 
       {/* Title — blur + rise, continuing the same stagger as the
-          name (baseDelay 0.38). RoleLine above is untouched. */}
+          name (baseDelay 0.38). */}
       <p
         className={`mt-4 text-lg font-semibold text-body sm:text-xl ${hasImage ? '' : 'mx-auto max-w-xl'}`}
       >
