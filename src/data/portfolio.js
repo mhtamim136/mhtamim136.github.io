@@ -40,8 +40,8 @@ export const portfolio = {
      LaTeX and say nothing. No IDEs here on purpose: the skill is the
      language, not the editor. */
   tools: {
-    devDeploy: ['Git & GitHub', 'Vercel'],
-    dataDocs: ['RStudio', 'LaTeX'],
+    devDeploy: ['Git & GitHub', 'Vercel', 'Cloudflare'],
+    dataDocs: ['RStudio', 'LaTeX', 'Neon', 'SSMS'],
     hardware: ['Arduino', 'Multisim', 'Proteus'],
   },
 
