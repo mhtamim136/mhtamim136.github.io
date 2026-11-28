@@ -21,7 +21,7 @@ const labels = {
 const toolLabels = {
   devDeploy: 'Dev & Deploy',
   dataDocs: 'Data & Docs',
-  hardware: 'Hardware & Simulation',
+  hardware: 'Engineering & Simulation',
 };
 
 function SkillsSectionInner({ repos, activeFilter, onFilterChange }) {

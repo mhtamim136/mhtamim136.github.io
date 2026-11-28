@@ -22,7 +22,7 @@
 
 - [Skills](https://mhtamim136.vercel.app/#skills): C, C++, Java, C#, JavaScript, R, PHP, .NET Framework, HTML5, CSS3, MySQL, SQL Server, Oracle DB, PostgreSQL, OOP, DSA, Problem Solving, Java Swing, OpenGL, Machine Learning.
 
-- [Tools](https://mhtamim136.vercel.app/#skills): Git & GitHub, Vercel, Cloudflare, RStudio, LaTeX, Neon, SSMS, Arduino, Multisim, Proteus.
+- [Tools](https://mhtamim136.vercel.app/#skills): Git & GitHub, Vercel, Cloudflare, RStudio, LaTeX, Neon, SSMS, MATLAB, Arduino, Multisim, Proteus, AutoCAD.
 
 ## Experience
 

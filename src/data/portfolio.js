@@ -41,8 +41,8 @@ export const portfolio = {
      language, not the editor. */
   tools: {
     devDeploy: ['Git & GitHub', 'Vercel', 'Cloudflare'],
-    dataDocs: ['RStudio', 'LaTeX', 'Neon', 'SSMS'],
-    hardware: ['Arduino', 'Multisim', 'Proteus'],
+    dataDocs: ['RStudio', 'LaTeX', 'Neon', 'SSMS', 'MATLAB'],
+    hardware: ['Arduino', 'Multisim', 'Proteus', 'AutoCAD'],
   },
 
   /* Curated case-study data, restored from the pre-port backup
