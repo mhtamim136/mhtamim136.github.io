@@ -11,8 +11,8 @@ import './HeroCtaFill.css';
 
 /**
  * Research & Publications — conference papers, in Tamim's CV order
- * (the 3 new under-review submissions first, then Navigating,
- * Evaluating, Predicting — his chosen order, not chronological).
+ * (the 3 new under-review submissions first, then Evaluating,
+ * Predicting, Navigating — his CV order, not chronological).
  * Title + authorship + venue + date per paper, copied exactly
  * from the final CV; nothing is paraphrased and no abstract or
  * impact line is invented. A status pill appears only where one

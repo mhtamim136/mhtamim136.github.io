@@ -130,7 +130,7 @@ export const portfolio = {
 
   /* Research papers, in Tamim's CV order — the 3 new under-review
      submissions first (QPAIN, GraNeXt, OCT-C8 — his CV order, not
-     chronological), then Navigating, Evaluating, Predicting.
+     chronological), then Evaluating, Predicting, Navigating.
      Titles, roles and venues copied exactly from the final CV.
      `date` is the conference date: ECCE 2027 is February 2027
      (the official CUET site gives the month only — the Jan 21–23
@@ -182,24 +182,6 @@ export const portfolio = {
     },
     {
       title:
-        'Navigating Academic Pressure and Skill Development: A Study on Coping Mechanisms Among Computer Science and Engineering Students in Bangladesh.',
-      role: '1st Author & Corresponding Author',
-      venue: 'ICSS, Begum Rokeya University, Rangpur',
-      date: 'May 2025',
-      status: null,
-      links: [
-        {
-          label: 'AIUB',
-          url: 'https://www.aiub.edu/Files/student-research/Navigating_Academic_Pressure_and_Skill_Development_A_Study_on_Coping_Mechanisms_Among_Computer_Scien.html',
-        },
-        {
-          label: 'ResearchGate',
-          url: 'https://www.researchgate.net/publication/397838805_Navigating_Academic_Pressure_and_Skill_Development_A_Study_on_Coping_Mechanisms_Among_Computer_Science_and_Engineering_Students_in_Bangladesh',
-        },
-      ],
-    },
-    {
-      title:
         'Evaluating AI Governance and Regulation in Developing Countries: A Comparative Analysis with a Proposed Framework.',
       role: '2nd Author',
       venue: 'ICCA 2026 — 4th International Conference on Computing Advancements, AIUB, Dhaka',
@@ -226,6 +208,24 @@ export const portfolio = {
         {
           label: 'ResearchGate',
           url: 'https://www.researchgate.net/publication/398620391_Predicting_Sustainable_Media_Innovation_Adoption_Multi-Model_Analysis_of_AI_Diffusion_in_Emerging_Markets',
+        },
+      ],
+    },
+    {
+      title:
+        'Navigating Academic Pressure and Skill Development: A Study on Coping Mechanisms Among Computer Science and Engineering Students in Bangladesh.',
+      role: '1st Author & Corresponding Author',
+      venue: 'ICSS, Begum Rokeya University, Rangpur',
+      date: 'May 2025',
+      status: null,
+      links: [
+        {
+          label: 'AIUB',
+          url: 'https://www.aiub.edu/Files/student-research/Navigating_Academic_Pressure_and_Skill_Development_A_Study_on_Coping_Mechanisms_Among_Computer_Scien.html',
+        },
+        {
+          label: 'ResearchGate',
+          url: 'https://www.researchgate.net/publication/397838805_Navigating_Academic_Pressure_and_Skill_Development_A_Study_on_Coping_Mechanisms_Among_Computer_Science_and_Engineering_Students_in_Bangladesh',
         },
       ],
     },
