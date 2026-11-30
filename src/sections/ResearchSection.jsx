@@ -11,21 +11,23 @@ import './HeroCtaFill.css';
 
 /**
  * Research & Publications — conference papers, in Tamim's CV order
- * (Navigating first, Evaluating second, Predicting third — his
- * chosen order, not chronological). Title + authorship + venue +
- * date per paper, copied exactly from the final CV; nothing is
- * paraphrased and no abstract or impact line is invented. A status
- * pill appears only where one is set (the ICCA paper's
+ * (the 3 new under-review submissions first, then Navigating,
+ * Evaluating, Predicting — his chosen order, not chronological).
+ * Title + authorship + venue + date per paper, copied exactly
+ * from the final CV; nothing is paraphrased and no abstract or
+ * impact line is invented. A status pill appears only where one
+ * is set (the 3 new papers' "Under review", the ICCA paper's
  * "Publication forthcoming" — the CV marks it forthcoming, so
- * there is no link to show yet); papers 1 & 3 carry no status
- * pill by Tamim's call, since their ResearchGate links are his
- * own uploads rather than official publisher links. An award chip
- * appears only where one is set (paper 3's Best Poster Award,
- * 2nd Place — it links to the official ICCTASS conference page,
- * not to the paper page). One link
+ * there is no link to show yet); Navigating & Predicting carry
+ * no status pill by Tamim's call, since their ResearchGate links
+ * are his own uploads rather than official publisher links. An
+ * award chip appears only where one is set (Predicting's Best
+ * Poster Award, 2nd Place — it links to the official ICCTASS
+ * conference page, not to the paper page). One link
  * button renders per entry in the paper's `links` array, in
- * order: paper 1 carries BOTH the AIUB official student-research
- * page (first) and ResearchGate, paper 3 AIUB + ResearchGate.
+ * order: Navigating carries BOTH the AIUB official
+ * student-research page (first) and ResearchGate, Predicting
+ * AIUB + ResearchGate.
  */
 function ResearchSectionInner() {
   const { research } = portfolio;

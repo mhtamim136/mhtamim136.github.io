@@ -128,22 +128,58 @@ export const portfolio = {
     },
   ],
 
-  /* Research papers, in Tamim's CV order (Navigating first,
-     Evaluating second, Predicting third — his chosen order, not
-     chronological). Titles, roles, venues and dates copied exactly
-     from the final CV. `status` is shown only where it is set: the
-     ICCA paper is "Publication forthcoming"; papers 1 & 3 carry no
+  /* Research papers, in Tamim's CV order — the 3 new under-review
+     submissions first (QPAIN, GraNeXt, OCT-C8 — his CV order, not
+     chronological), then Navigating, Evaluating, Predicting.
+     Titles, roles and venues copied exactly from the final CV.
+     `date` is the conference date: ECCE 2027 is February 2027
+     (the official CUET site gives the month only — the Jan 21–23
+     dates on a mirror site are not confirmed), QPAIN 2027 is
+     31 Mar–3 Apr 2027. `status` is shown only where it is set:
+     the 3 new papers are "Under review"; the ICCA paper is
+     "Publication forthcoming"; Navigating & Predicting carry no
      status pill (Tamim: no need to say whether they are published —
      their ResearchGate links are his own uploads, not official
      publisher links; official links will be added when he has
      them). `links` is the paper's button list, in display order:
-     paper 1 carries BOTH the official AIUB student-research page
-     and ResearchGate (Tamim's explicit choice, AIUB first), paper 3
-     AIUB + ResearchGate, paper 2 none. `award` is shown only where
-     it is set: paper 3 won the Best Poster Award (2nd Place,
-     Track 4) at ICCTASS 2025 — the chip links to the official
-     ICCTASS conference page, not to the paper page. */
+     Navigating carries BOTH the official AIUB student-research
+     page and ResearchGate (Tamim's explicit choice, AIUB first),
+     Predicting AIUB + ResearchGate, the others none. `award` is
+     shown only where it is set: Predicting won the Best Poster
+     Award (2nd Place, Track 4) at ICCTASS 2025 — the chip links
+     to the official ICCTASS conference page, not to the paper
+     page. */
   research: [
+    {
+      title:
+        'Reporting-Induced Timing Interference in an Arduino/ESP-01 Gas and Flame Safety Prototype: A Firmware-in-the-Loop Bench Study',
+      role: '1st Author',
+      venue:
+        'QPAIN 2027 — 2027 IEEE 3rd International Conference on Quantum Photonics, Artificial Intelligence and Networking',
+      date: '31 Mar–3 Apr 2027',
+      status: 'Under review',
+      links: [],
+    },
+    {
+      title:
+        'GraNeXt: Graph Attention Fusion Network for Occlusion-Robust Joint Rice Leaf Disease Diagnosis and Ordinal Severity Grading',
+      role: '1st Author',
+      venue:
+        'ECCE 2027 — 2027 International Conference on Electrical, Computer and Communication Engineering',
+      date: 'Feb 2027',
+      status: 'Under review',
+      links: [],
+    },
+    {
+      title:
+        'Estimating Near-Duplicate Leakage in OCT-C8: Fixed-Model Scoring versus Paired Retraining',
+      role: '1st Author',
+      venue:
+        'ECCE 2027 — 2027 International Conference on Electrical, Computer and Communication Engineering',
+      date: 'Feb 2027',
+      status: 'Under review',
+      links: [],
+    },
     {
       title:
         'Navigating Academic Pressure and Skill Development: A Study on Coping Mechanisms Among Computer Science and Engineering Students in Bangladesh.',
