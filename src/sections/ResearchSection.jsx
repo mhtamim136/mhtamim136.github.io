@@ -10,24 +10,25 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 import './HeroCtaFill.css';
 
 /**
- * Research & Publications — conference papers, in Tamim's CV order
- * (the 3 new under-review submissions first, then Evaluating,
- * Predicting, Navigating — his CV order, not chronological).
- * Title + authorship + venue + date per paper, copied exactly
- * from the final CV; nothing is paraphrased and no abstract or
- * impact line is invented. A status pill appears only where one
- * is set (the 3 new papers' "Under review", the ICCA paper's
- * "Publication forthcoming" — the CV marks it forthcoming, so
- * there is no link to show yet); Navigating & Predicting carry
- * no status pill by Tamim's call, since their ResearchGate links
- * are his own uploads rather than official publisher links. An
- * award chip appears only where one is set (Predicting's Best
- * Poster Award, 2nd Place — it links to the official ICCTASS
- * conference page, not to the paper page). One link
- * button renders per entry in the paper's `links` array, in
- * order: Navigating carries BOTH the AIUB official
- * student-research page (first) and ResearchGate, Predicting
- * AIUB + ResearchGate.
+ * Research & Publications — conference papers: the
+ * published / presented papers first (Evaluating, Predicting,
+ * Navigating), then the 3 under-review submissions (QPAIN,
+ * GraNeXt, OCT-C8) below — Tamim's order, so an employer sees
+ * the verified work first. Title + authorship + venue + date
+ * per paper, copied exactly from the final CV; nothing is
+ * paraphrased and no abstract or impact line is invented. A
+ * status pill appears only where one is set (the 3 under-review
+ * papers' "Under review", the ICCA paper's "Publication
+ * forthcoming" — the CV marks it forthcoming, so there is no
+ * link to show yet); Navigating & Predicting carry no status
+ * pill by Tamim's call, since their ResearchGate links are his
+ * own uploads rather than official publisher links. An award
+ * chip appears only where one is set (Predicting's Best Poster
+ * Award, 2nd Place — it links to the official ICCTASS
+ * conference page, not to the paper page). One link button
+ * renders per entry in the paper's `links` array, in order:
+ * Navigating carries BOTH the AIUB official student-research
+ * page (first) and ResearchGate, Predicting AIUB + ResearchGate.
  */
 function ResearchSectionInner() {
   const { research } = portfolio;

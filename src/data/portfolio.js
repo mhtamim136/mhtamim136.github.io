@@ -128,9 +128,10 @@ export const portfolio = {
     },
   ],
 
-  /* Research papers, in Tamim's CV order — the 3 new under-review
-     submissions first (QPAIN, GraNeXt, OCT-C8 — his CV order, not
-     chronological), then Evaluating, Predicting, Navigating.
+  /* Research papers — published / presented papers first
+     (Evaluating, Predicting, Navigating), then the 3
+     under-review submissions (QPAIN, GraNeXt, OCT-C8) below:
+     Tamim's order — an employer sees the verified work first.
      Titles, roles and venues copied exactly from the final CV.
      `date` is the conference date: ECCE 2027 is February 2027
      (the official CUET site gives the month only — the Jan 21–23
@@ -150,36 +151,6 @@ export const portfolio = {
      to the official ICCTASS conference page, not to the paper
      page. */
   research: [
-    {
-      title:
-        'Reporting-Induced Timing Interference in an Arduino/ESP-01 Gas and Flame Safety Prototype: A Firmware-in-the-Loop Bench Study',
-      role: '1st Author',
-      venue:
-        'QPAIN 2027 — 2027 IEEE 3rd International Conference on Quantum Photonics, Artificial Intelligence and Networking',
-      date: '31 Mar–3 Apr 2027',
-      status: 'Under review',
-      links: [],
-    },
-    {
-      title:
-        'GraNeXt: Graph Attention Fusion Network for Occlusion-Robust Joint Rice Leaf Disease Diagnosis and Ordinal Severity Grading',
-      role: '1st Author',
-      venue:
-        'ECCE 2027 — 2027 International Conference on Electrical, Computer and Communication Engineering',
-      date: 'Feb 2027',
-      status: 'Under review',
-      links: [],
-    },
-    {
-      title:
-        'Estimating Near-Duplicate Leakage in OCT-C8: Fixed-Model Scoring versus Paired Retraining',
-      role: '1st Author',
-      venue:
-        'ECCE 2027 — 2027 International Conference on Electrical, Computer and Communication Engineering',
-      date: 'Feb 2027',
-      status: 'Under review',
-      links: [],
-    },
     {
       title:
         'Evaluating AI Governance and Regulation in Developing Countries: A Comparative Analysis with a Proposed Framework.',
@@ -228,6 +199,36 @@ export const portfolio = {
           url: 'https://www.researchgate.net/publication/397838805_Navigating_Academic_Pressure_and_Skill_Development_A_Study_on_Coping_Mechanisms_Among_Computer_Science_and_Engineering_Students_in_Bangladesh',
         },
       ],
+    },
+    {
+      title:
+        'Reporting-Induced Timing Interference in an Arduino/ESP-01 Gas and Flame Safety Prototype: A Firmware-in-the-Loop Bench Study',
+      role: '1st Author',
+      venue:
+        'QPAIN 2027 — 2027 IEEE 3rd International Conference on Quantum Photonics, Artificial Intelligence and Networking',
+      date: '31 Mar–3 Apr 2027',
+      status: 'Under review',
+      links: [],
+    },
+    {
+      title:
+        'GraNeXt: Graph Attention Fusion Network for Occlusion-Robust Joint Rice Leaf Disease Diagnosis and Ordinal Severity Grading',
+      role: '1st Author',
+      venue:
+        'ECCE 2027 — 2027 International Conference on Electrical, Computer and Communication Engineering',
+      date: 'Feb 2027',
+      status: 'Under review',
+      links: [],
+    },
+    {
+      title:
+        'Estimating Near-Duplicate Leakage in OCT-C8: Fixed-Model Scoring versus Paired Retraining',
+      role: '1st Author',
+      venue:
+        'ECCE 2027 — 2027 International Conference on Electrical, Computer and Communication Engineering',
+      date: 'Feb 2027',
+      status: 'Under review',
+      links: [],
     },
   ],
 
