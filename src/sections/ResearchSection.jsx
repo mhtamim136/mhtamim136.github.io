@@ -1,6 +1,6 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
 import { SectionWrapper } from '../components/SectionWrapper';
 import { Card } from '../components/Card';
@@ -32,13 +32,24 @@ import './HeroCtaFill.css';
  * renders per entry in the paper's `links` array, in order:
  * Navigating carries BOTH the AIUB official student-research
  * page (first) and ResearchGate, Predicting AIUB + ResearchGate.
+ * Only 4 papers show at first (Tamim: all 6 at once feels heavy)
+ * — "Show N more" reveals the next 4, "Show less" collapses back
+ * to 4. The button names the next batch's size, so with 6 papers
+ * it reads "Show 2 more".
  */
+
+/* Papers shown before "Show more" — 4 at a time (Tamim). */
+const PAGE_SIZE = 4;
+
 function ResearchSectionInner() {
   const { research } = portfolio;
   const reduceMotion = useReducedMotion() ?? false;
   /* Fine pointer only — same gate as Services/Projects: a touch
      tap must not leave the row lifted. */
   const finePointer = useMediaQuery('(pointer: fine)');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const expanded = visibleCount >= research.length;
+  const nextBatch = Math.min(PAGE_SIZE, research.length - visibleCount);
 
   return (
     <SectionWrapper
@@ -46,8 +57,8 @@ function ResearchSectionInner() {
       title="Research & Publications"
       subtitle="Conference papers and publications."
     >
-      <ol className="space-y-6">
-        {research.map((paper, idx) => (
+      <ol id="research-list" className="space-y-6">
+        {research.slice(0, visibleCount).map((paper, idx) => (
           <motion.li
             key={paper.title}
             initial={reduceMotion ? false : { opacity: 0, x: -8 }}
@@ -105,6 +116,34 @@ function ResearchSectionInner() {
           </motion.li>
         ))}
       </ol>
+      {research.length > PAGE_SIZE && (
+        <div className="mt-8 flex justify-center">
+          {/* Native button, not the shared Button: that component is
+              an anchor by design (every call site is a link), and
+              this toggle is an action, not a link. Text-style on
+              purpose — the papers are the content, the toggle is
+              the way past them. */}
+          <button
+            type="button"
+            onClick={() => setVisibleCount(expanded ? PAGE_SIZE : visibleCount + PAGE_SIZE)}
+            aria-expanded={expanded}
+            aria-controls="research-list"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent/10 hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            {expanded ? (
+              <>
+                Show less
+                <ChevronUp className="h-4 w-4" aria-hidden />
+              </>
+            ) : (
+              <>
+                Show {nextBatch} more
+                <ChevronDown className="h-4 w-4" aria-hidden />
+              </>
+            )}
+          </button>
+        </div>
+      )}
     </SectionWrapper>
   );
 }
