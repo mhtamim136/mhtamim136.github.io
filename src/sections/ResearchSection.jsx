@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
@@ -40,6 +40,19 @@ import './HeroCtaFill.css';
 
 /* Papers shown before "Show more" — 4 at a time (Tamim). */
 const PAGE_SIZE = 4;
+/* Persisted "Show more" expansion (Tamim, 2026-12-03 — same pattern
+   as ProjectsSection): the count survives a reload, so a refresh no
+   longer collapses the list back to 4 — and the page keeps its
+   height, so the scroll restore lands on the same section instead
+   of jumping. The count is read synchronously in the lazy
+   initializer (before first paint), so the list renders expanded
+   from the start: no collapsed → expanded flash, and the
+   scroll-restore hook's height gate sees the correct height.
+   sessionStorage (not localStorage): the expansion belongs to this
+   tab's session. Only a positive finite number counts; anything
+   else falls back to PAGE_SIZE. Clamped to the list length (the
+   list may have shrunk since it was saved). */
+const SHOW_MORE_KEY = 'portfolio_research_visible_count';
 
 function ResearchSectionInner() {
   const { research } = portfolio;
@@ -47,7 +60,30 @@ function ResearchSectionInner() {
   /* Fine pointer only — same gate as Services/Projects: a touch
      tap must not leave the row lifted. */
   const finePointer = useMediaQuery('(pointer: fine)');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(() => {
+    try {
+      const raw = sessionStorage.getItem(SHOW_MORE_KEY);
+      const n = raw === null ? NaN : Number(raw);
+      if (Number.isFinite(n) && n > 0) {
+        return Math.min(Math.floor(n), research.length);
+      }
+    } catch {
+      /* Storage unavailable (private mode, full) — the default. */
+    }
+    return PAGE_SIZE;
+  });
+  /* Persist the expansion (see above): every change to the count is
+     written, so a reload restores it. "Show less" sets the count
+     back to PAGE_SIZE, so the next write stores that — no stale
+     expanded value is ever left behind. */
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(SHOW_MORE_KEY, String(visibleCount));
+    } catch {
+      /* Storage unavailable (private mode, full) — the next reload
+         simply starts collapsed, as before. */
+    }
+  }, [visibleCount]);
   const expanded = visibleCount >= research.length;
   const nextBatch = Math.min(PAGE_SIZE, research.length - visibleCount);
 
