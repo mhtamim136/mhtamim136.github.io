@@ -12,6 +12,7 @@ import {
   Layers,
   Mail,
   Menu,
+  Trophy,
   User,
   X,
 } from 'lucide-react';
@@ -30,6 +31,8 @@ const NAV_ICONS = {
   folder: FolderOpen,
   /** Research — open book for papers/publications */
   book: BookOpen,
+  /** Honors — trophy for honors and awards */
+  trophy: Trophy,
   timeline: Clock,
   layers: Layers,
   mail: Mail,

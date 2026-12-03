@@ -28,6 +28,9 @@ const ProjectsSection = lazy(() =>
 const ResearchSection = lazy(() =>
   import('./sections/ResearchSection').then((m) => ({ default: m.ResearchSection }))
 );
+const HonorsSection = lazy(() =>
+  import('./sections/HonorsSection').then((m) => ({ default: m.HonorsSection }))
+);
 const ExperienceSection = lazy(() =>
   import('./sections/ExperienceSection').then((m) => ({ default: m.ExperienceSection }))
 );
@@ -125,7 +128,7 @@ export default function App() {
         >
           <HeroSection />
 
-          {/* One boundary for all seven lazy sections — the fallback is
+          {/* One boundary for all eight lazy sections — the fallback is
             identical for each, so separate wrappers only repeated
             the same spinner. */}
           <Suspense fallback={<SectionFallback />}>
@@ -151,6 +154,9 @@ export default function App() {
 
             <Divider />
             <ResearchSection />
+
+            <Divider />
+            <HonorsSection />
 
             <Divider />
             <ExperienceSection />

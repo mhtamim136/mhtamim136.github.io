@@ -232,6 +232,29 @@ export const portfolio = {
     },
   ],
 
+  /* Honors & Awards — the CV's "HONORS AND AWARDS" section, plus the
+     Best Poster Award the CV lists on the Predicting paper line.
+     Dean's List Honors is the only entry in the CV section; the Best
+     Poster Award is the site's other award (its chip already appears
+     in Research). `award.url` is the same official ICCTASS page the
+     Research chip links to — one award, two places, same link. */
+  honors: [
+    {
+      title: 'Dean’s List Honors',
+      issuer: 'American International University-Bangladesh (AIUB)',
+      date: 'Fall 2024–2025',
+    },
+    {
+      title: 'Best Poster Award — 2nd Place, Track 4 (Media and Mass Communication)',
+      issuer: 'ICCTASS 2025, AIUB, Dhaka',
+      date: 'Dec 2025',
+      award: {
+        label: 'Best Poster Award · 2nd Place',
+        url: 'http://www.aiub.edu/icctass-2025-international-conference-on-challenges-and-trends-in-arts-and-social-sciences-',
+      },
+    },
+  ],
+
   services: [
     {
       title: 'Web interfaces',
@@ -275,6 +298,7 @@ export const portfolio = {
     { id: 'skills', label: 'Skills', icon: 'code' },
     { id: 'projects', label: 'Projects', icon: 'folder' },
     { id: 'research', label: 'Research', icon: 'book' },
+    { id: 'honors', label: 'Honors', icon: 'trophy' },
     { id: 'experience', label: 'Experience', icon: 'timeline' },
     { id: 'services', label: 'What I Build', icon: 'layers' },
     { id: 'contact', label: 'Contact', icon: 'mail' },
