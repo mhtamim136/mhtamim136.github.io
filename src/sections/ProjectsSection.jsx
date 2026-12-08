@@ -440,13 +440,14 @@ const RepoActions = memo(function RepoActions({ homepage, url }) {
 const FeaturedProjectCard = memo(function FeaturedProjectCard({ repo, index }) {
   const details = repo.details || {};
   const reduceMotion = useReducedMotion() ?? false;
-  /* Fine pointer only (S4): the hover lift below must not fire on a
-     touch tap — the emulated mouse never leaves, so a tap would
-     leave the card lifted until the next tap elsewhere. Same gate
-     Card.jsx uses for its tilt, via the shared useMediaQuery hook
-     (PhotoLightbox freezes the same query at open). */
   const finePointer = useMediaQuery('(pointer: fine)');
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const updated = formatUpdated(repo.pushedAt);
+  const hasCollapsibleDetails = Boolean(
+    details.solution ||
+      (Array.isArray(details.features) && details.features.length > 0) ||
+      details.contribution
+  );
   const introLabel =
     details.detailsSource === 'readme'
       ? 'Overview'
@@ -514,44 +515,63 @@ const FeaturedProjectCard = memo(function FeaturedProjectCard({ repo, index }) {
           </div>
         )}
 
-        {/* Solution */}
-        {details.solution && (
-          <div className="mt-4">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-dim">Solution</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
-              {details.solution}
-            </p>
-          </div>
+        {/* Mobile toggle to keep Featured cards scannable on 390px viewports */}
+        {hasCollapsibleDetails && (
+          <button
+            type="button"
+            onClick={() => setDetailsOpen((prev) => !prev)}
+            aria-expanded={detailsOpen}
+            className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-lg border border-glass/10 bg-glass/[0.04] px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:border-accent/30 hover:bg-accent/10 md:hidden"
+          >
+            {detailsOpen ? 'Hide case study' : 'Case study & features'}
+            {detailsOpen ? (
+              <ChevronUp className="h-3.5 w-3.5" aria-hidden />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden />
+            )}
+          </button>
         )}
 
-        {/* Key features */}
-        {Array.isArray(details.features) && details.features.length > 0 && (
-          <div className="mt-4">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-dim">
-              Key features
-            </p>
-            <ul className="mt-2 space-y-1.5">
-              {details.features.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm leading-relaxed text-muted">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-                  {stripLeadingEmoji(f)}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <div className={detailsOpen ? 'block' : 'hidden md:block'}>
+          {/* Solution */}
+          {details.solution && (
+            <div className="mt-4">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-dim">Solution</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
+                {details.solution}
+              </p>
+            </div>
+          )}
 
-        {/* Contribution */}
-        {details.contribution && (
-          <div className="mt-4">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-dim">
-              My contribution
-            </p>
-            <p className="mt-1 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
-              {details.contribution}
-            </p>
-          </div>
-        )}
+          {/* Key features */}
+          {Array.isArray(details.features) && details.features.length > 0 && (
+            <div className="mt-4">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-dim">
+                Key features
+              </p>
+              <ul className="mt-2 space-y-1.5">
+                {details.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2 text-sm leading-relaxed text-muted">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
+                    {stripLeadingEmoji(f)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Contribution */}
+          {details.contribution && (
+            <div className="mt-4">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-dim">
+                My contribution
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
+                {details.contribution}
+              </p>
+            </div>
+          )}
+        </div>
 
         {/* Topics as tags */}
         {topics.length > 0 && (
@@ -970,7 +990,31 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
       subtitle="Auto-synced from GitHub — what I've been building."
       headerRight={
         showControls ? (
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="flex w-full flex-wrap items-center justify-end gap-2 lg:w-auto">
+            <div className="relative w-full sm:w-52">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-dim"
+                aria-hidden
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search projects…"
+                aria-label="Search projects"
+                className="contact-input w-full rounded-xl border border-glass/15 bg-glass/[0.06] py-3 pl-9 pr-8 text-xs text-heading backdrop-blur-md placeholder:text-muted-dim focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/25 sm:text-sm"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear project search"
+                  className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-dim transition-colors hover:text-heading"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              )}
+            </div>
             <YearDropdown years={yearOptions} value={activeYear} onChange={setActiveYear} />
             <SortToggle sortMode={sortMode} onToggle={handleSortToggle} />
           </div>
@@ -1007,33 +1051,8 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.3 }}
-            className="mb-8 space-y-4"
+            className="mb-8"
           >
-            {/* Compact search box */}
-            <div className="relative max-w-sm">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-dim"
-                aria-hidden
-              />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search projects, topics, or stack…"
-                aria-label="Search projects"
-                className="contact-input w-full rounded-xl border border-glass/10 bg-glass/[0.04] py-2.5 pl-10 pr-9 text-sm text-heading placeholder:text-muted-dim focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/25"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear project search"
-                  className="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-dim transition-colors hover:text-heading"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden />
-                </button>
-              )}
-            </div>
             <div
               role="group"
               aria-label="Filter projects by language"
@@ -1076,7 +1095,7 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
           {!isFiltered && featuredRepos.length > 0 && (
             <>
               <h3 className="mb-6 text-lg font-semibold text-heading sm:text-xl">Featured</h3>
-              <div className="grid gap-6 lg:grid-cols-2">
+              <div className="grid items-start gap-6 lg:grid-cols-2">
                 {featuredRepos.map((repo, idx) => (
                   <FeaturedProjectCard key={repo.id} repo={repo} index={idx} />
                 ))}
@@ -1116,7 +1135,7 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
               with no cards, so AnimatePresence plays the exit on
               collapse). FILTERED: every matching repo (featured +
               more) as a regular grid card. */}
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid items-start gap-6 lg:grid-cols-2">
             {/* mode="sync" on purpose: popLayout makes Framer Motion
                 inject a <style> element per mounted card, which the
                 Content-Security-Policy blocks (4 console errors on

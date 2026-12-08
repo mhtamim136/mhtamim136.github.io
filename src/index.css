@@ -194,19 +194,10 @@
   --nav-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.04);
   --nav-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
-  /* Desktop Liquid Glass tint (round 6, variant A — cool slate tint).
-     WINNER (variant B rejected, see REPORT.md). Round 5's 0.32 white
-     was objectively stronger (light pill-crop diff 41/255 vs round
-     4's 10) but still read as nearly unchanged on Tamim's real
-     screen: a white pill on the near-white #E9EDF2 page has almost
-     no luminance contrast (~7 levels). The fix is CONTRAST, not
-     more frost: a cool blue-grey tint (slate-300) makes the capsule
-     visibly distinct from the page, while the 40px blur (light-only
-     override below) still smears scrolling text into unreadable
-     frost. Dark icons stay legible on the cool frost; the 0.30
-     dark-slate border + stronger rims give the pill a crisp edge.
-     Dark theme values are NOT touched. */
-  --nav-bg-desktop: rgba(203, 213, 225, 0.38);
+  /* Desktop Liquid Glass tint (light theme) — slightly richer frost
+     (0.52) so high-contrast dark card text scrolling underneath
+     never ghosts through. Dark theme values stay untouched. */
+  --nav-bg-desktop: rgba(203, 213, 225, 0.52);
   --nav-border-desktop: rgba(15, 23, 42, 0.3);
   --nav-rim-top: rgb(255 255 255 / 0.75);
   --nav-rim-bottom: rgb(15 23 42 / 0.2);
@@ -622,6 +613,20 @@
 }
 .avatar-ring-spin {
   animation: avatar-ring-spin 14s linear infinite;
+}
+/* Dark-mode edge-only rim vignette for the studio portrait: keeps
+   the centre face/shirt 100% untouched while softening the bright
+   studio perimeter into the dark ring. Hidden in light mode. */
+.avatar-dark-vignette {
+  background: radial-gradient(
+    circle,
+    transparent 54%,
+    rgb(var(--surface) / 0.25) 78%,
+    rgb(var(--surface) / 0.6) 100%
+  );
+}
+[data-theme='light'] .avatar-dark-vignette {
+  display: none;
 }
 
 /* Section scroll offset for fixed nav */

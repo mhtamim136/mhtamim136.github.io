@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ZoomIn } from 'lucide-react';
 import { PhotoLightbox } from './PhotoLightbox';
 
 /**
@@ -45,8 +46,8 @@ export function Avatar({ src, manifest, alt, className = '' }) {
     <>
       <motion.div
         className={`group relative mx-auto ${className}`}
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.85 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.85, filter: 'blur(6px)' }}
+        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
       >
         {/* Outer glow ring — gentle float; the photo itself never moves.
@@ -109,7 +110,21 @@ export function Avatar({ src, manifest, alt, className = '' }) {
               style={imgStyle}
             />
           )}
+          {/* Edge-only dark-mode rim vignette so the studio edge blends
+              smoothly into the dark ring without touching centre face. */}
+          <span
+            aria-hidden
+            className="avatar-dark-vignette pointer-events-none absolute inset-0 rounded-full"
+          />
         </button>
+        {/* Subtle desktop hover affordance placed outside overflow-hidden so
+            the circular crop never clips it. */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-2 right-2 z-10 hidden h-8 w-8 items-center justify-center rounded-full border border-glass/25 bg-surface-elevated/90 text-heading opacity-0 shadow-glass backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100 sm:flex"
+        >
+          <ZoomIn className="h-3.5 w-3.5" />
+        </span>
       </motion.div>
       <AnimatePresence>
         {lightboxOpen && (

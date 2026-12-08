@@ -33,7 +33,12 @@ import { motion, useReducedMotion } from 'framer-motion';
  * - No typewriter effect: whole words swap, never one character
  *   at a time.
  */
-const ROLES = ['Student Researcher', 'Quick Learner'];
+const ROLES = [
+  'AI & ML Researcher',
+  'Student Researcher',
+  'CSE Undergraduate',
+  'Problem Solver',
+];
 
 /* One smooth swap beat — expo-out, the site's existing ease. */
 const SWAP = { duration: 0.35, ease: [0.22, 1, 0.36, 1] };
@@ -70,15 +75,12 @@ export function RoleLine({ roles = ROLES }) {
   return (
     <>
       <span className="sr-only">{roles.join(', ')}</span>
-      {/* Fixed-width box (longest role = 18ch, font-mono so ch is
-          exact): the caret after it never moves, whatever the role.
-          `relative` so the exiting word can overlay the incoming
-          one in the same box (crossfade, never a blank frame). */}
-      <span aria-hidden="true" className="relative inline-block min-w-[18ch] text-left">
+      <span aria-hidden="true" className="relative inline-block text-center lg:text-left">
         {prevIndex !== null && (
           <motion.span
             key={`prev-${prevIndex}`}
-            className="absolute inset-0 inline-block whitespace-nowrap"
+            className="pointer-events-none inset-x-0 top-0 inline-block whitespace-nowrap text-center lg:text-left"
+            style={{ position: 'absolute' }}
             initial={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             animate={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
             transition={SWAP}
@@ -97,7 +99,7 @@ export function RoleLine({ roles = ROLES }) {
           {roles[index]}
         </motion.span>
       </span>
-      <span aria-hidden="true" className="text-accent/70 motion-safe:animate-pulse">
+      <span aria-hidden="true" className="ml-0.5 text-accent/70 motion-safe:animate-pulse">
         ▏
       </span>
     </>

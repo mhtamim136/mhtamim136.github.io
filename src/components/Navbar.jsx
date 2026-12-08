@@ -22,6 +22,7 @@ import { FaXTwitter } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
 import { ThemeToggle, iconButtonClass } from './ThemeToggle';
 import { useHideOnScroll } from '../hooks/useHideOnScroll';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { externalLinkProps } from '../utils/links';
 
 const NAV_ICONS = {
@@ -166,6 +167,7 @@ export function Navbar({
      (anim #5). MotionConfig would disable the layout animation
      anyway; this gate is explicit. */
   const reduceMotion = useReducedMotion() ?? false;
+  const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)');
   /* Smart navigation — hide on scroll down, show on any scroll
      up, always visible at the top. Transform only; see
      useHideOnScroll for the hysteresis design. While the mobile
@@ -218,6 +220,7 @@ export function Navbar({
   }, [menuOpen]);
 
   const showTip = (e, label) => {
+    if (!finePointer) return;
     const r = e.currentTarget.getBoundingClientRect();
     const x = Math.max(56, Math.min(window.innerWidth - 56, r.left + r.width / 2));
     setTip({ label, x });
@@ -331,9 +334,12 @@ export function Navbar({
             onFocus={(e) => showTip(e, 'Quick search (Ctrl+K)')}
             onBlur={hideTip}
             aria-label="Open quick command palette"
-            className={`${navItemBase} ${navItemIdle} ${navItemHover}`}
+            className={`${navItemBase} ${navItemIdle} ${navItemHover} gap-1.5`}
           >
             <Search {...iconProps} aria-hidden />
+            <kbd className="hidden rounded border border-glass/15 bg-glass/[0.06] px-1.5 py-0.5 font-mono text-[0.625rem] font-medium text-muted md:inline-block">
+              ⌘K
+            </kbd>
             <span className="sr-only">Command palette</span>
           </button>
         )}
@@ -347,7 +353,11 @@ export function Navbar({
           onBlur={hideTip}
           onClick={hideTip}
         >
-          <ThemeToggle isDark={isDark} onToggle={onThemeToggle} />
+          <ThemeToggle
+            isDark={isDark}
+            onToggle={onThemeToggle}
+            className={`${navItemBase} ${navItemIdle} ${navItemHover}`}
+          />
         </div>
       </nav>
 
@@ -427,7 +437,11 @@ export function Navbar({
                 </button>
                 <div className={navDividerClass} aria-hidden />
                 <div className="shrink-0">
-                  <ThemeToggle isDark={isDark} onToggle={onThemeToggle} />
+                  <ThemeToggle
+                    isDark={isDark}
+                    onToggle={onThemeToggle}
+                    className={`${navItemBase} ${navItemIdle} ${navItemHover}`}
+                  />
                 </div>
               </div>
             </div>

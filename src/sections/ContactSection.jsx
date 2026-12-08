@@ -462,11 +462,11 @@ function ContactSectionInner() {
             </div>
           </div>
 
-          {/* Socials card */}
+          {/* Socials card — 2-column grid balances desktop column height and cuts mobile scroll */}
           <div className={panelClass}>
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-dim">Social</p>
             <motion.ul
-              className="mt-4 flex flex-col gap-2.5"
+              className="mt-4 grid grid-cols-2 gap-2.5"
               variants={listContainer}
               initial={reduceMotion ? false : 'hidden'}
               whileInView="show"
@@ -478,7 +478,7 @@ function ContactSectionInner() {
                 return (
                   <motion.li key={key} variants={listItem}>
                     <SocialButton href={href} icon={Icon} className="w-full justify-start">
-                      {label}
+                      <span className="truncate">{label}</span>
                     </SocialButton>
                   </motion.li>
                 );

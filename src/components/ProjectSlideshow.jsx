@@ -629,40 +629,56 @@ function ProjectSlideshowInner({ images, repoName }) {
           </>
         )}
 
-        {/* Dots — the active one stretches and takes the accent colour.
-          The button is 24×24 (WCAG target size) while the visible dot
-          stays 6px, so the look is unchanged but every dot is tappable. */}
+        {/* Dots — sliding window of up to 7 dots so 15+ image slideshows
+          stay clean on mobile while the counter chip shows exact index. */}
         {showControls && (
           <div
             className="absolute inset-x-0 bottom-1 flex justify-center gap-0.5"
             aria-label="Choose image"
           >
-            {images.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                aria-current={i === index}
-                aria-label={`Go to image ${i + 1}`}
-                onClick={() => {
-                  /* Tapping the active dot changes nothing — it only
-                   pauses auto-advance, as before. Any other dot
-                   slides the track to exactly that slide. */
-                  if (i === index) {
-                    manualNav(() => {});
-                    return;
-                  }
-                  manualNav(() => slideTo(i, i > index ? 1 : -1));
-                }}
-                className="group flex h-6 w-6 items-center justify-center"
-              >
-                <span
-                  aria-hidden
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    i === index ? 'w-4 bg-accent' : 'w-1.5 bg-white/60 group-hover:bg-white'
-                  }`}
-                />
-              </button>
-            ))}
+            {(() => {
+              const MAX_DOTS = 7;
+              let start = 0;
+              let end = count;
+              if (count > MAX_DOTS) {
+                const half = Math.floor(MAX_DOTS / 2);
+                start = Math.max(0, Math.min(count - MAX_DOTS, index - half));
+                end = start + MAX_DOTS;
+              }
+              return images.slice(start, end).map((src, offset) => {
+                const i = start + offset;
+                const isEdge =
+                  count > MAX_DOTS &&
+                  ((offset === 0 && start > 0) || (offset === MAX_DOTS - 1 && end < count));
+                return (
+                  <button
+                    key={src}
+                    type="button"
+                    aria-current={i === index}
+                    aria-label={`Go to image ${i + 1}`}
+                    onClick={() => {
+                      if (i === index) {
+                        manualNav(() => {});
+                        return;
+                      }
+                      manualNav(() => slideTo(i, i > index ? 1 : -1));
+                    }}
+                    className="group flex h-6 w-6 items-center justify-center"
+                  >
+                    <span
+                      aria-hidden
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        i === index
+                          ? 'w-4 bg-accent'
+                          : isEdge
+                            ? 'w-1 bg-white/40 group-hover:bg-white'
+                            : 'w-1.5 bg-white/60 group-hover:bg-white'
+                      }`}
+                    />
+                  </button>
+                );
+              });
+            })()}
           </div>
         )}
       </div>

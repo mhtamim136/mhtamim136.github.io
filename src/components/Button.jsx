@@ -6,7 +6,7 @@
    unrelated (a resting-fill treatment, not this variant). */
 export function Button({ variant = 'primary', className = '', children, ...rest }) {
   const base =
-    'group inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium transition-all duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:rounded-xl sm:px-6 sm:py-3';
+    'group inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:rounded-xl sm:px-6 sm:py-3';
   const styles = {
     primary:
       'btn-primary bg-accent/15 text-accent shadow-accent-glow border border-accent/40 hover:bg-accent/25 hover:border-accent/60 hover:scale-[1.02] active:scale-[0.98] motion-reduce:hover:scale-100 motion-reduce:active:scale-100',

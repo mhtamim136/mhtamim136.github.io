@@ -243,7 +243,7 @@ function HeroSectionInner() {
         variants={rise}
         initial={initial}
         animate="show"
-        className={`mt-8 flex flex-wrap gap-2 ${hasImage ? '' : 'mx-auto max-w-lg justify-center'}`}
+        className={`mt-6 flex flex-wrap gap-2 sm:mt-8 ${hasImage ? 'justify-center lg:justify-start' : 'mx-auto max-w-lg justify-center'}`}
       >
         {highlightedSkills.map((s) => (
           <Tag key={s} accent>
@@ -257,7 +257,7 @@ function HeroSectionInner() {
         variants={rise}
         initial={initial}
         animate="show"
-        className={`mt-10 flex flex-wrap gap-4 ${
+        className={`mt-6 flex flex-wrap gap-2.5 sm:mt-10 sm:gap-4 ${
           hasImage ? 'justify-center lg:justify-start' : 'items-center justify-center'
         }`}
       >
@@ -333,12 +333,12 @@ function HeroSectionInner() {
       <section
         id="hero"
         ref={heroRef}
-        className="relative flex min-h-[calc(100svh-5rem)] flex-col justify-center py-16 sm:min-h-[min(85vh,calc(100svh-5.25rem))] sm:py-20"
+        className="relative flex min-h-[calc(100svh-5rem)] flex-col justify-center py-10 sm:min-h-[min(85vh,calc(100svh-5.25rem))] sm:py-20"
       >
         {/* Faint cyan glow behind the hero — depth, not decoration. */}
         <div className="pointer-events-none absolute inset-0 bg-hero-glow" aria-hidden />
         <Container className="relative z-10">
-          <div className="flex flex-col-reverse items-center gap-12 lg:flex-row lg:items-center lg:gap-16">
+          <div className="flex flex-col-reverse items-center gap-8 sm:gap-12 lg:flex-row lg:items-center lg:gap-16">
             {/* Text — left. Scroll-linked exit (anim #1) rides this
                 wrapper; the entrance rides the inner elements. */}
             <motion.div
@@ -358,7 +358,7 @@ function HeroSectionInner() {
                 inner wrapper, so the two never conflict. */}
             <motion.div
               style={{ scale: photoScale }}
-              className="w-48 shrink-0 sm:w-56 lg:w-64 xl:w-72"
+              className="w-44 shrink-0 sm:w-56 lg:w-64 xl:w-72"
             >
               <motion.div
                 custom={0}

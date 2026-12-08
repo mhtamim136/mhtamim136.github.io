@@ -20,18 +20,21 @@ export const iconButtonClass =
  * Animated sun ↔ moon toggle.
  * Uses AnimatePresence for a smooth rotate-crossfade between icons.
  */
-export function ThemeToggle({ isDark, onToggle }) {
+export function ThemeToggle({ isDark, onToggle, className = '' }) {
   /* Reduced motion: the hover/tap gestures are gated below — under
      reduced motion the button must not move. Same pattern as the
      Contact submit button. */
   const reduceMotion = useReducedMotion() ?? false;
   /* No native `title` here: Navbar renders the instant custom tooltip
      for this button — with a title, both would show. */
+  const buttonClass =
+    className ||
+    `${iconButtonClass} transition-colors duration-300 hover:border-accent/25 hover:bg-glass/[0.07] hover:text-accent`;
   return (
     <motion.button
       type="button"
       onClick={onToggle}
-      className={`${iconButtonClass} transition-colors duration-300 hover:border-accent/25 hover:bg-glass/[0.07] hover:text-accent`}
+      className={buttonClass}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       whileHover={reduceMotion ? undefined : { scale: 1.07, y: -2 }}
       whileTap={reduceMotion ? undefined : { scale: 0.93 }}
