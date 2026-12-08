@@ -29,7 +29,7 @@ function HonorsSectionInner() {
             key={honor.title}
             initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: '-40px' }}
+            viewport={{ once: true, margin: '80px 0px' }}
             transition={{ delay: idx * 0.08, duration: 0.35 }}
             whileHover={reduceMotion || !finePointer ? undefined : { y: -4 }}
           >

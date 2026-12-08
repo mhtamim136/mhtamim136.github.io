@@ -28,18 +28,18 @@ export function SectionWrapper({
             variants={fadeUp}
             initial={reduceMotion ? false : 'hidden'}
             whileInView="show"
-            viewport={{ once: true, margin: '-40px' }}
+            viewport={{ once: true, amount: 'some', margin: '80px 0px' }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="mb-10 sm:mb-12"
           >
             {title && (
               <div className="flex items-center gap-3">
-                {/* Accent dash decoration — draws left-to-right on reveal */}
+                {/* Accent dash decoration — synced with header reveal */}
                 <motion.span
-                  initial={reduceMotion ? false : { scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  variants={{
+                    hidden: { scaleX: 0 },
+                    show: { scaleX: 1, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+                  }}
                   className="h-[3px] w-8 origin-left rounded-full bg-accent sm:w-10"
                   aria-hidden
                 />

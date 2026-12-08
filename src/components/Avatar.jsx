@@ -46,9 +46,9 @@ export function Avatar({ src, manifest, alt, className = '' }) {
     <>
       <motion.div
         className={`group relative mx-auto ${className}`}
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.85, filter: 'blur(6px)' }}
-        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+        initial={reduceMotion ? false : { scale: 0.94 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Outer glow ring — gentle float; the photo itself never moves.
             B2: the float used to run on Framer Motion (JS, every

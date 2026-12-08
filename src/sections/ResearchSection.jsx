@@ -234,7 +234,7 @@ function ResearchSectionInner() {
         </span>
       </p>
       <ol id="research-list" className="space-y-5">
-        <AnimatePresence mode="popLayout" initial={false}>
+        <AnimatePresence mode="sync" initial={false}>
           {shownPapers.map((paper, idx) => {
             const isUnderReview = paper.status === 'Under review';
             const statusStyle = isUnderReview
@@ -244,7 +244,6 @@ function ResearchSectionInner() {
             return (
               <motion.li
                 key={paper.title}
-                layout={!reduceMotion}
                 initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={
@@ -268,7 +267,7 @@ function ResearchSectionInner() {
                     <span
                       aria-hidden
                       className={`font-display text-xl font-semibold tabular-nums sm:text-2xl ${
-                        isUnderReview ? 'text-research/55' : 'text-accent/55'
+                        isUnderReview ? 'text-research/80' : 'text-accent/70'
                       }`}
                     >
                       {String(idx + 1).padStart(2, '0')}

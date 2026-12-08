@@ -26,7 +26,7 @@ function ExperienceSectionInner() {
         <motion.div
           initial={reduceMotion ? false : { scaleY: 0 }}
           whileInView={{ scaleY: 1 }}
-          viewport={{ once: true, margin: '-40px' }}
+          viewport={{ once: true, margin: '80px 0px' }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{ transformOrigin: 'top' }}
           className="absolute bottom-0 left-[15px] top-0 w-px bg-gradient-to-b from-accent/50 via-glass/10 to-transparent sm:left-[19px]"
@@ -38,7 +38,7 @@ function ExperienceSectionInner() {
               key={`${job.company}-${job.role}`}
               initial={reduceMotion ? false : { opacity: 0, x: -8 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, margin: '80px 0px' }}
               transition={{ delay: idx * 0.08, duration: 0.35 }}
               whileHover={reduceMotion || !finePointer ? undefined : { y: -4 }}
               className="group relative pl-10 sm:pl-12"
@@ -53,7 +53,7 @@ function ExperienceSectionInner() {
               <motion.span
                 initial={reduceMotion ? false : { scale: 0 }}
                 whileInView={{ scale: 1 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, margin: '80px 0px' }}
                 transition={{ delay: idx * 0.08, type: 'spring', stiffness: 260, damping: 26 }}
                 className="absolute left-[10px] top-2 h-3 w-3 sm:left-[14px]"
                 aria-hidden
@@ -72,17 +72,10 @@ function ExperienceSectionInner() {
                 </div>
                 <p className="mt-1 text-sm text-muted">{job.company}</p>
                 <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-subtle marker:text-accent/80">
-                  {job.points.map((pt, i) => (
-                    <motion.li
-                      key={pt}
-                      className="leading-relaxed"
-                      initial={reduceMotion ? false : { opacity: 0, y: 4 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.2 + i * 0.05, duration: 0.3 }}
-                    >
+                  {job.points.map((pt) => (
+                    <li key={pt} className="leading-relaxed">
                       {pt}
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
               </Card>

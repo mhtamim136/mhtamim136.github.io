@@ -480,7 +480,7 @@ const FeaturedProjectCard = memo(function FeaturedProjectCard({ repo, index }) {
       variants={cardAnim}
       initial={reduceMotion ? false : 'hidden'}
       whileInView="show"
-      viewport={{ once: true, margin: '-40px' }}
+      viewport={{ once: true, margin: '80px 0px' }}
     >
       <Card
         spotlight
@@ -624,7 +624,6 @@ const GridProjectCard = memo(function GridProjectCard({ repo, langMap, index }) 
       initial={reduceMotion ? false : 'hidden'}
       animate="show"
       exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : 'exit'}
-      layout
     >
       <Card
         spotlight

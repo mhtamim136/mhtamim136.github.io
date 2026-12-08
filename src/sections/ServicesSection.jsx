@@ -25,7 +25,7 @@ function ServicesSectionInner() {
             key={s.title}
             initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: '-30px' }}
+            viewport={{ once: true, margin: '80px 0px' }}
             transition={{ delay: idx * 0.06, duration: 0.35 }}
             whileHover={reduceMotion || !finePointer ? undefined : { y: -4 }}
           >

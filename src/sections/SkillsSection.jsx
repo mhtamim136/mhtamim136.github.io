@@ -75,20 +75,14 @@ function SkillsSectionInner({ repos, activeFilter, onFilterChange }) {
     smoothScrollTo(top);
   };
 
-  const renderSkillPills = (items, groupIdx = 0) => (
+  const renderSkillPills = (items) => (
     <ul className="mt-3 flex flex-wrap gap-2 sm:mt-4">
-      {items.map((skill, i) => {
+      {items.map((skill) => {
         const count = counts.get(skill) ?? 0;
         const clickable = count >= 1;
         const active = clickable && activeFilter === normalizeKey(skill);
         return (
-          <motion.li
-            key={skill}
-            initial={reduceMotion ? false : { opacity: 0, y: 4 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: groupIdx * 0.04 + i * 0.015, duration: 0.25 }}
-          >
+          <li key={skill}>
             <Tag
               accent={highlightSet.has(skill)}
               button={clickable}
@@ -103,7 +97,7 @@ function SkillsSectionInner({ repos, activeFilter, onFilterChange }) {
             >
               {skill}
             </Tag>
-          </motion.li>
+          </li>
         );
       })}
     </ul>
@@ -118,7 +112,7 @@ function SkillsSectionInner({ repos, activeFilter, onFilterChange }) {
       <motion.p
         initial={reduceMotion ? false : { opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-40px' }}
+        viewport={{ once: true, margin: '80px 0px' }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-dim"
       >
@@ -132,13 +126,13 @@ function SkillsSectionInner({ repos, activeFilter, onFilterChange }) {
           to eliminate heavy stacked box borders and cut scroll length. */}
       <div className="sm:hidden">
         <Card className="divide-y divide-glass/[0.08] p-0">
-          {displayGroups.map(({ key, label, Icon, items }, idx) => (
+          {displayGroups.map(({ key, label, Icon, items }) => (
             <div key={key} className="p-4">
               <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent/65">
                 <Icon className="h-3.5 w-3.5" aria-hidden />
                 {label}
               </h3>
-              {renderSkillPills(items, idx)}
+              {renderSkillPills(items)}
             </div>
           ))}
           <div className="p-4">
@@ -174,7 +168,7 @@ function SkillsSectionInner({ repos, activeFilter, onFilterChange }) {
               key={key}
               initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.98 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: '-30px' }}
+              viewport={{ once: true, margin: '80px 0px' }}
               transition={{ delay: idx * 0.05, duration: 0.35 }}
               whileHover={reduceMotion || !finePointer ? undefined : { y: -4 }}
             >
@@ -183,7 +177,7 @@ function SkillsSectionInner({ repos, activeFilter, onFilterChange }) {
                   <Icon className="h-4 w-4" aria-hidden />
                   {label}
                 </h3>
-                {renderSkillPills(items, idx)}
+                {renderSkillPills(items)}
               </Card>
             </motion.div>
           ))}
@@ -192,7 +186,7 @@ function SkillsSectionInner({ repos, activeFilter, onFilterChange }) {
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-30px' }}
+          viewport={{ once: true, margin: '80px 0px' }}
           transition={{ duration: 0.35 }}
           className="mt-4"
         >

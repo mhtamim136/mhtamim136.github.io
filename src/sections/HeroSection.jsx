@@ -51,18 +51,8 @@ const rise = {
   }),
 };
 
-/* Pre-Direction-A photo entrance (restored): the photo wrapper
-   fades + rises 20px in 0.4s — the previous design. Kept separate
-   from `rise` on purpose: the photo is not part of the Direction A
-   spring sequence. */
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.06, duration: 0.4, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
+/* Pre-Direction-A photo entrance removed so the LCP portrait paints at
+   opacity 1 immediately with zero artificial delay. */
 
 function HeroSectionInner() {
   const { name, username, title, bio, highlightedSkills, resumeLink, githubProfile } = portfolio;
@@ -360,14 +350,7 @@ function HeroSectionInner() {
               style={{ scale: photoScale }}
               className="w-44 shrink-0 sm:w-56 lg:w-64 xl:w-72"
             >
-              <motion.div
-                custom={0}
-                variants={item}
-                initial={reduceMotion ? false : 'hidden'}
-                animate="show"
-              >
-                <Avatar manifest={heroManifest} src={profileImage} alt={`Portrait of ${name}`} />
-              </motion.div>
+              <Avatar manifest={heroManifest} src={profileImage} alt={`Portrait of ${name}`} />
             </motion.div>
           </div>
         </Container>

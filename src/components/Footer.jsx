@@ -91,7 +91,7 @@ function FooterInner() {
      the fold. Before that the identical plain text renders, so
      the heading keeps its layout. */
   const statementRef = useRef(null);
-  const statementInView = useInView(statementRef, { once: true, margin: '-40px' });
+  const statementInView = useInView(statementRef, { once: true, margin: '80px 0px' });
 
   return (
     <footer className="relative border-t border-glass/[0.06]">
@@ -109,7 +109,7 @@ function FooterInner() {
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
+          viewport={{ once: true, margin: '80px 0px' }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="py-16 text-center sm:py-20 lg:py-24"
         >

@@ -250,7 +250,7 @@ function ContactSectionInner() {
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '80px 0px' }}
           transition={{ duration: 0.4 }}
           className="lg:col-span-3"
         >
@@ -418,7 +418,7 @@ function ContactSectionInner() {
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '80px 0px' }}
           transition={{ duration: 0.4, delay: 0.1 }}
           className="flex flex-col gap-6 lg:col-span-2"
         >
@@ -471,7 +471,7 @@ function ContactSectionInner() {
               variants={listContainer}
               initial={reduceMotion ? false : 'hidden'}
               whileInView="show"
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, margin: '80px 0px' }}
             >
               {socialMeta.map(({ key, label, Icon, fullWidth }) => {
                 const href = contacts[key];

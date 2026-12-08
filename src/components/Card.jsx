@@ -78,7 +78,7 @@ export function Card({
   }, [mouseX, mouseY]);
 
   const base =
-    'relative rounded-xl border border-card bg-card shadow-glass backdrop-blur-xl transition-[border-color,box-shadow] duration-300 ease-out sm:rounded-2xl';
+    'relative rounded-xl border border-card bg-card shadow-glass backdrop-blur-md transition-[border-color,box-shadow] duration-300 ease-out sm:rounded-2xl lg:backdrop-blur-xl';
   /* Border steps up one notch on hover (white 8% → 12% dark,
      slate 10% → 12% light); the shadow adds the soft
      accent-tinted lift. No new colour is introduced. */

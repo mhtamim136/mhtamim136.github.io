@@ -614,6 +614,23 @@
 .avatar-ring-spin {
   animation: avatar-ring-spin 14s linear infinite;
 }
+/* Compositor-driven word focus-pull for BlurWords (replaces 8 JS rAF
+   blur springs at startup to cut TBT while keeping identical motion). */
+@keyframes blur-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.blur-word-in {
+  animation: blur-word-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 /* Subtle periodic sheen on clickable award chips so visitors notice
    interactivity immediately without noisy bounce or text hints. */
 @keyframes award-sheen {
@@ -746,6 +763,13 @@ section[id] {
 }
 [data-theme='light'] .text-accent\/50 {
   color: #155e75;
+}
+[data-theme='light'] .text-research\/80 {
+  color: #5b21b6;
+}
+[data-theme='light'] .bg-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Primary buttons: solid #0E7490 + white text in light mode

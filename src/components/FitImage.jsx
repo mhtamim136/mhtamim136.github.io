@@ -86,7 +86,7 @@ export function FitImage({ src, alt, objectPosition, imgClassName = '', onError,
     : ' transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
 
   return (
-    <div className="relative h-full w-full overflow-hidden">
+    <div className="relative h-full w-full overflow-hidden bg-glass/[0.04]">
       <img
         src={src}
         alt=""

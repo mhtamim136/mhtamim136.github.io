@@ -10,32 +10,22 @@ import { BackgroundBlobs } from './components/BackgroundBlobs';
 import { Spotlight } from './components/Spotlight';
 import { Footer } from './components/Footer';
 import { HeroSection } from './sections/HeroSection';
+import { AboutSection } from './sections/AboutSection';
+import { SkillsSection } from './sections/SkillsSection';
+import { HonorsSection } from './sections/HonorsSection';
+import { ExperienceSection } from './sections/ExperienceSection';
+import { ServicesSection } from './sections/ServicesSection';
 import { useActiveSection } from './hooks/useActiveSection';
 import { useGitHubRepos } from './hooks/useGitHubRepos';
 import { useLenis } from './hooks/useLenis';
 import { useScrollRestore } from './hooks/useScrollRestore';
 import { useTheme } from './hooks/useTheme';
 
-const AboutSection = lazy(() =>
-  import('./sections/AboutSection').then((m) => ({ default: m.AboutSection }))
-);
-const SkillsSection = lazy(() =>
-  import('./sections/SkillsSection').then((m) => ({ default: m.SkillsSection }))
-);
 const ProjectsSection = lazy(() =>
   import('./sections/ProjectsSection').then((m) => ({ default: m.ProjectsSection }))
 );
 const ResearchSection = lazy(() =>
   import('./sections/ResearchSection').then((m) => ({ default: m.ResearchSection }))
-);
-const HonorsSection = lazy(() =>
-  import('./sections/HonorsSection').then((m) => ({ default: m.HonorsSection }))
-);
-const ExperienceSection = lazy(() =>
-  import('./sections/ExperienceSection').then((m) => ({ default: m.ExperienceSection }))
-);
-const ServicesSection = lazy(() =>
-  import('./sections/ServicesSection').then((m) => ({ default: m.ServicesSection }))
 );
 const ContactSection = lazy(() =>
   import('./sections/ContactSection').then((m) => ({ default: m.ContactSection }))
@@ -145,21 +135,18 @@ export default function App() {
         >
           <HeroSection />
 
-          {/* One boundary for all eight lazy sections — the fallback is
-            identical for each, so separate wrappers only repeated
-            the same spinner. */}
+          <Divider />
+          <AboutSection />
+
+          <Divider />
+          <SkillsSection
+            repos={repos}
+            activeFilter={projectFilter}
+            onFilterChange={setProjectFilter}
+          />
+
+          <Divider />
           <Suspense fallback={<SectionFallback />}>
-            <Divider />
-            <AboutSection />
-
-            <Divider />
-            <SkillsSection
-              repos={repos}
-              activeFilter={projectFilter}
-              onFilterChange={setProjectFilter}
-            />
-
-            <Divider />
             <ProjectsSection
               repos={repos}
               featured={featured}
@@ -168,20 +155,24 @@ export default function App() {
               activeFilter={projectFilter}
               onFilterChange={setProjectFilter}
             />
+          </Suspense>
 
-            <Divider />
+          <Divider />
+          <Suspense fallback={<SectionFallback />}>
             <ResearchSection />
+          </Suspense>
 
-            <Divider />
-            <HonorsSection />
+          <Divider />
+          <HonorsSection />
 
-            <Divider />
-            <ExperienceSection />
+          <Divider />
+          <ExperienceSection />
 
-            <Divider />
-            <ServicesSection />
+          <Divider />
+          <ServicesSection />
 
-            <Divider />
+          <Divider />
+          <Suspense fallback={<SectionFallback />}>
             <ContactSection />
           </Suspense>
         </main>

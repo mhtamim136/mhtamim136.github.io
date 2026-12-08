@@ -13,7 +13,7 @@ import { externalLinkProps } from '../utils/links';
  */
 function AnimatedStat({ to, decimals = 0, suffix = '' }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-30px' });
+  const inView = useInView(ref, { once: true, margin: '80px 0px' });
   const reduceMotion = useReducedMotion() ?? false;
   const [display, setDisplay] = useState(() => (reduceMotion ? to.toFixed(decimals) : '0'));
 
@@ -62,7 +62,7 @@ function AboutSectionInner() {
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
+          viewport={{ once: true, margin: '80px 0px' }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
@@ -91,7 +91,7 @@ function AboutSectionInner() {
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
+          viewport={{ once: true, margin: '80px 0px' }}
           transition={{ duration: 0.35, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
@@ -164,7 +164,7 @@ function AboutSectionInner() {
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
+          viewport={{ once: true, margin: '80px 0px' }}
           transition={{ duration: 0.35, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-12"
         >
