@@ -123,10 +123,13 @@ function AboutSectionInner() {
                       {edu.url ? (
                         <a
                           {...externalLinkProps(edu.url)}
-                          className="inline-flex items-center gap-1 underline decoration-glass/25 underline-offset-2 transition-colors hover:text-accent hover:decoration-accent/60"
+                          className="group inline-flex items-center gap-1 underline decoration-accent/35 underline-offset-4 transition-colors duration-200 hover:text-accent hover:decoration-accent"
                         >
-                          {edu.institution}
-                          <ExternalLink className="h-3 w-3 shrink-0 opacity-75" aria-hidden />
+                          <span>{edu.institution}</span>
+                          <ExternalLink
+                            className="h-3 w-3 shrink-0 opacity-80 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 motion-reduce:transform-none"
+                            aria-hidden
+                          />
                         </a>
                       ) : (
                         edu.institution

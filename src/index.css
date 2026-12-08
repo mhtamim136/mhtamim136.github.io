@@ -614,6 +614,45 @@
 .avatar-ring-spin {
   animation: avatar-ring-spin 14s linear infinite;
 }
+/* Subtle periodic sheen on clickable award chips so visitors notice
+   interactivity immediately without noisy bounce or text hints. */
+@keyframes award-sheen {
+  0%,
+  72% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+.award-chip-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.award-chip-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--gold) / 0.24),
+    transparent
+  );
+  animation: award-sheen 4.5s ease-in-out infinite;
+}
+.award-chip-sheen:hover::after {
+  animation: none;
+  transform: translateX(240%) skewX(-20deg);
+  transition: transform 0.55s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .award-chip-sheen::after {
+    display: none;
+  }
+}
 /* Dark-mode edge-only rim vignette for the studio portrait: keeps
    the centre face/shirt 100% untouched while softening the bright
    studio perimeter into the dark ring. Hidden in light mode. */

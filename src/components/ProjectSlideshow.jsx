@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { animate, motion, AnimatePresence, useMotionValue } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ImageOff } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ImageOff, ZoomIn } from 'lucide-react';
 import { PhotoLightbox } from './PhotoLightbox';
 import { FitImage } from './FitImage';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -599,6 +599,14 @@ function ProjectSlideshowInner({ images, repoName }) {
             aria-hidden
           />
         )}
+
+        {/* Subtle enlarge icon cue on slideshow */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white/90 opacity-75 backdrop-blur-sm transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100"
+        >
+          <ZoomIn className="h-3 w-3" />
+        </span>
 
         {/* Counter chip, top-right. */}
         {showControls && (

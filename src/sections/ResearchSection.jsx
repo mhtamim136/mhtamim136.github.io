@@ -1,6 +1,16 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Check, ChevronDown, ChevronUp, Code2, Copy, ExternalLink, FileBadge2, Globe } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Code2,
+  Copy,
+  ExternalLink,
+  FileBadge2,
+  Github,
+  Globe,
+} from 'lucide-react';
 import { portfolio } from '../data/portfolio';
 import { SectionWrapper } from '../components/SectionWrapper';
 import { Card } from '../components/Card';
@@ -291,7 +301,10 @@ function ResearchSectionInner() {
                             variant="secondary"
                             className="hero-cta-fill hero-cta-fill--ghost"
                           >
-                            <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                            <ExternalLink
+                              className="h-3.5 w-3.5 transition-transform duration-250 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                              aria-hidden
+                            />
                             {paperLink.label}
                           </Button>
                         ))}
@@ -301,8 +314,18 @@ function ResearchSectionInner() {
                             variant="secondary"
                             className="hero-cta-fill hero-cta-fill--ghost"
                           >
-                            <Code2 className="h-3.5 w-3.5" aria-hidden />
-                            Code
+                            {paper.repoLabel === 'GitHub' ? (
+                              <Github
+                                className="h-3.5 w-3.5 transition-transform duration-250 group-hover:scale-110 motion-reduce:transform-none"
+                                aria-hidden
+                              />
+                            ) : (
+                              <Code2
+                                className="h-3.5 w-3.5 transition-transform duration-250 group-hover:scale-110 motion-reduce:transform-none"
+                                aria-hidden
+                              />
+                            )}
+                            {paper.repoLabel || 'Code'}
                           </Button>
                         )}
                         {paper.demoUrl && (
@@ -311,7 +334,10 @@ function ResearchSectionInner() {
                             variant="secondary"
                             className="hero-cta-fill hero-cta-fill--ghost"
                           >
-                            <Globe className="h-3.5 w-3.5" aria-hidden />
+                            <Globe
+                              className="h-3.5 w-3.5 transition-transform duration-250 group-hover:scale-110 motion-reduce:transform-none"
+                              aria-hidden
+                            />
                             Live demo
                           </Button>
                         )}

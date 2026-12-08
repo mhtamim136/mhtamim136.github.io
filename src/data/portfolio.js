@@ -15,6 +15,7 @@ export const portfolio = {
     {
       degree: 'BSc in CSE (Information Systems)',
       institution: 'American International University-Bangladesh (AIUB)',
+      url: 'https://www.aiub.edu/',
       duration: '2023 – Present (Expected 2027)',
       detail: 'CGPA 3.85 / 4.00 · 125 credits completed, 15 in progress',
     },
@@ -188,6 +189,7 @@ export const portfolio = {
       date: '15–16 Oct 2026',
       status: 'Publication forthcoming',
       repoUrl: 'https://github.com/mhtamim136/ai-governance',
+      repoLabel: 'GitHub',
       demoUrl: 'https://mhtamim136.github.io/ai-governance/',
       links: [],
     },

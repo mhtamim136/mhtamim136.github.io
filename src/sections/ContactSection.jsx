@@ -428,10 +428,10 @@ function ContactSectionInner() {
             <div className="mt-3 flex items-center gap-2">
               <a
                 href={`mailto:${contacts.email}`}
-                className="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-body transition-all duration-300 hover:text-accent sm:text-base"
+                className="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-body underline decoration-accent/30 underline-offset-4 transition-all duration-300 hover:text-accent hover:decoration-accent sm:text-base"
               >
                 <MdEmail
-                  className="h-5 w-5 shrink-0 text-muted transition-colors duration-300 group-hover:text-accent"
+                  className="h-5 w-5 shrink-0 text-muted transition-all duration-300 group-hover:scale-110 group-hover:text-accent motion-reduce:transform-none"
                   aria-hidden
                 />
                 <span className="truncate">{contacts.email}</span>

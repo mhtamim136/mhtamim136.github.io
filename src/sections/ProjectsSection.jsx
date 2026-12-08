@@ -404,7 +404,10 @@ const RepoActions = memo(function RepoActions({ homepage, url }) {
           variant="primary"
           className="hero-cta-fill hero-cta-fill--solid flex-1 sm:flex-none"
         >
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+          <ExternalLink
+            className="h-3.5 w-3.5 transition-transform duration-250 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
+            aria-hidden
+          />
           Live demo
         </Button>
       )}
@@ -416,7 +419,10 @@ const RepoActions = memo(function RepoActions({ homepage, url }) {
           variant="secondary"
           className="hero-cta-fill hero-cta-fill--ghost"
         >
-          <Github className="h-3.5 w-3.5" aria-hidden />
+          <Github
+            className="h-3.5 w-3.5 transition-transform duration-250 group-hover:scale-110 motion-reduce:transform-none"
+            aria-hidden
+          />
           GitHub
         </Button>
       )}

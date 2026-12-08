@@ -30,7 +30,7 @@ export function SocialButton({
     <a className={`${surface} ${className}`.trim()} {...linkProps} {...rest}>
       {Icon ? (
         <Icon
-          className="h-4 w-4 shrink-0 text-muted transition-colors duration-300 ease-out group-hover:text-accent motion-reduce:transition-none"
+          className="h-4 w-4 shrink-0 text-muted transition-all duration-300 ease-out group-hover:scale-110 group-hover:text-accent motion-reduce:transform-none motion-reduce:transition-none"
           aria-hidden
         />
       ) : null}
