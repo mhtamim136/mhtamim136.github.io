@@ -5,12 +5,19 @@
 export const portfolio = {
   name: 'Murad Hasan Tamim',
   username: '@mhtamim136',
-  title: 'CSE Student',
-  bio: 'CSE @ AIUB — building web and desktop applications with clean UI, strong logic, and problem-solving focus.',
+  title: 'CSE Student & AI Researcher',
+  bio: 'CSE @ AIUB & AI researcher — exploring machine learning, computer vision, and practical web and desktop applications.',
   about:
-    'I am Murad Hasan Tamim, a CSE student at AIUB focused on building practical software solutions. I develop applications using Java, C#, and web technologies, with an emphasis on clean UI design and problem solving.',
+    'I am Murad Hasan Tamim, a final-year CSE student at AIUB majoring in Information Systems. Alongside building practical web and desktop applications with Java, C#, PHP, and R, I conduct applied research in machine learning, computer vision, dataset integrity, and AI governance.',
   location: 'Dhaka, Bangladesh',
   institution: 'American International University-Bangladesh',
+  education: {
+    degree: 'BSc in CSE (Information Systems)',
+    expected: 'Expected 2027',
+    cgpa: '3.85 / 4.00',
+    credits: '125 completed · 15 in progress',
+  },
+  certifications: ['IT Essentials (Student Level) — Cisco Networking Academy'],
   currentlyLearning: [
     'Machine Learning',
     'Deep Learning',
@@ -115,15 +122,22 @@ export const portfolio = {
 
   experience: [
     {
-      role: 'CSE Student',
-      company: 'AIUB',
-      duration: 'Present',
+      role: 'Private Tutor – Programming & Mathematics',
+      company: 'Self-employed',
+      duration: '2024 – Present',
       points: [
+        'Teaching university students Java, Data Structures, and mathematics with focus on fundamentals and problem solving',
+      ],
+    },
+    {
+      role: 'BSc in CSE (Information Systems)',
+      company: 'AIUB · CGPA 3.85 / 4.00',
+      duration: '2023 – Present',
+      points: [
+        'Completed 125 credits (15 in progress), maintaining Dean’s List academic standing (Fall 2024–2025)',
         'Building a strong foundation in data structures, object-oriented programming, and software engineering',
-        'Developing full applications using Java, C#, and web technologies (HTML, CSS, JavaScript, PHP)',
-        'Designing responsive user interfaces and implementing file-based data persistence',
-        'Working with databases including Oracle DB and SQL for data management',
-        'Applying problem-solving skills to real-world academic and personal projects',
+        'Developing practical applications using Java, C#, PHP, R, and SQL databases (Oracle DB, SQL Server, MySQL)',
+        'Conducting undergraduate research in machine learning, computer vision, dataset integrity, and embedded systems',
       ],
     },
   ],
@@ -153,23 +167,25 @@ export const portfolio = {
   research: [
     {
       title:
-        'Evaluating AI Governance and Regulation in Developing Countries: A Comparative Analysis with a Proposed Framework.',
+        'Evaluating AI Governance and Regulation in Developing Countries: A Comparative Analysis with a Proposed Framework',
       role: '2nd Author',
       venue: 'ICCA 2026 — 4th International Conference on Computing Advancements, AIUB, Dhaka',
       date: '15–16 Oct 2026',
       status: 'Publication forthcoming',
+      repoUrl: 'https://github.com/mhtamim136/ai-governance',
+      demoUrl: 'https://mhtamim136.github.io/ai-governance/',
       links: [],
     },
     {
       title:
-        'Predicting Sustainable Media Innovation Adoption: Multi-Model Analysis of AI Diffusion in Emerging Markets.',
+        'Predicting Sustainable Media Innovation Adoption: Multi-Model Analysis of AI Diffusion in Emerging Markets',
       role: '4th Author',
       venue: 'ICCTASS 2025, AIUB, Dhaka',
       date: 'Dec 2025',
       status: null,
       award: {
         label: 'Best Poster Award · 2nd Place',
-        url: 'http://www.aiub.edu/icctass-2025-international-conference-on-challenges-and-trends-in-arts-and-social-sciences-',
+        url: 'https://www.aiub.edu/icctass-2025-international-conference-on-challenges-and-trends-in-arts-and-social-sciences-',
       },
       links: [
         {
@@ -184,7 +200,7 @@ export const portfolio = {
     },
     {
       title:
-        'Navigating Academic Pressure and Skill Development: A Study on Coping Mechanisms Among Computer Science and Engineering Students in Bangladesh.',
+        'Navigating Academic Pressure and Skill Development: A Study on Coping Mechanisms Among Computer Science and Engineering Students in Bangladesh',
       role: '1st Author & Corresponding Author',
       venue: 'ICSS, Begum Rokeya University, Rangpur',
       date: 'May 2025',
@@ -228,6 +244,7 @@ export const portfolio = {
         'ECCE 2027 — 2027 International Conference on Electrical, Computer and Communication Engineering',
       date: 'Feb 2027',
       status: 'Under review',
+      repoUrl: 'https://github.com/mhtamim136/oct-c8-near-duplicate-leakage-audit',
       links: [],
     },
   ],
@@ -250,7 +267,7 @@ export const portfolio = {
       date: 'Dec 2025',
       award: {
         label: 'Best Poster Award · 2nd Place',
-        url: 'http://www.aiub.edu/icctass-2025-international-conference-on-challenges-and-trends-in-arts-and-social-sciences-',
+        url: 'https://www.aiub.edu/icctass-2025-international-conference-on-challenges-and-trends-in-arts-and-social-sciences-',
       },
     },
   ],

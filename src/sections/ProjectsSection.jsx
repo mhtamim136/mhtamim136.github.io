@@ -11,6 +11,8 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  Search,
+  X,
 } from 'lucide-react';
 import { SectionWrapper } from '../components/SectionWrapper';
 import { Card } from '../components/Card';
@@ -151,19 +153,39 @@ const LanguagePills = memo(function LanguagePills({
 /* Memoized (P7) — with a stable onClick: the parent passes one
    useCallback'd handler plus the chip's own key (filterKey), never
    a fresh inline arrow, so the memo comparison can actually hit. */
-const FilterChip = memo(function FilterChip({ label, active, filterKey, onClick }) {
+const FilterChip = memo(function FilterChip({
+  label,
+  active,
+  filterKey,
+  onClick,
+  reduceMotion,
+}) {
   return (
     <button
       type="button"
       onClick={() => onClick(filterKey)}
       aria-pressed={active}
-      className={`shrink-0 rounded-lg border px-4 py-3.5 text-xs font-medium transition-all duration-200 sm:text-sm ${
+      className={`relative shrink-0 rounded-lg border px-4 py-3.5 text-xs font-medium transition-all duration-200 sm:text-sm ${
         active
-          ? 'tone-accent border-accent/40 bg-accent/15 text-accent shadow-accent-glow hover:bg-accent/20'
+          ? 'border-transparent text-accent'
           : 'border-glass/10 bg-glass/[0.04] text-muted hover:-translate-y-px hover:border-accent/40 hover:bg-accent/10 hover:text-accent'
       }`}
     >
-      {label}
+      {active &&
+        (reduceMotion ? (
+          <span
+            aria-hidden
+            className="tone-accent absolute inset-0 rounded-lg border border-accent/40 bg-accent/15 shadow-accent-glow"
+          />
+        ) : (
+          <motion.span
+            layoutId="project-filter-pill"
+            transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+            aria-hidden
+            className="tone-accent absolute inset-0 rounded-lg border border-accent/40 bg-accent/15 shadow-accent-glow"
+          />
+        ))}
+      <span className="relative z-10">{label}</span>
     </button>
   );
 });
@@ -273,9 +295,14 @@ const NAME_WORD_FIXES = {
   Php: 'PHP',
   Github: 'GitHub',
   Eda: 'EDA',
+  Oct: 'OCT',
   ItFirmHub: 'ITFirmHub',
   DataBaseLabTask: 'Database Lab Task',
 };
+
+function stripLeadingEmoji(text) {
+  return String(text || '').replace(/^(?:\p{Extended_Pictographic}[\uFE0F\u200D]*\s*)+/u, '');
+}
 
 function formatName(name) {
   return name
@@ -450,8 +477,9 @@ const FeaturedProjectCard = memo(function FeaturedProjectCard({ repo, index }) {
     >
       <Card
         spotlight
+        borderSpotlight
         className="featured-card flex h-full flex-col overflow-hidden p-6 sm:p-7"
-        whileHover={reduceMotion || !finePointer ? undefined : { y: -6, scale: 1 }}
+        whileHover={reduceMotion || !finePointer ? undefined : { y: -6 }}
         transition={{ duration: 0.3 }}
       >
         {/* Featured eyebrow (D4): the only Featured-vs-More marker
@@ -506,7 +534,7 @@ const FeaturedProjectCard = memo(function FeaturedProjectCard({ repo, index }) {
               {details.features.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm leading-relaxed text-muted">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-                  {f}
+                  {stripLeadingEmoji(f)}
                 </li>
               ))}
             </ul>
@@ -575,7 +603,7 @@ const GridProjectCard = memo(function GridProjectCard({ repo, langMap, index }) 
       <Card
         spotlight
         className="flex h-full flex-col overflow-hidden p-6 sm:p-7"
-        whileHover={reduceMotion || !finePointer ? undefined : { y: -6, scale: 1 }}
+        whileHover={reduceMotion || !finePointer ? undefined : { y: -6 }}
         transition={{ duration: 0.3 }}
       >
         {/* Slideshow — only when the repo has a `Project_Card`
@@ -663,18 +691,21 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
      The sort counts as a filter only once applied (mode !== 'off'). */
   const [sortMode, setSortMode] = useState('off');
   const [activeYear, setActiveYear] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
   /* sortDir is the 2-state direction sortRepos takes: 'off' and
      'newest' both sort newest-first (the order the data already
      arrives in). */
   const sortDir = sortMode === 'oldest' ? 'oldest' : 'newest';
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  /* "Filtered" = a language filter, a year filter, OR an APPLIED
-     sort is active. Any of the three turns Featured priority OFF
-     (one flat list, sorted as chosen); only "All" + "All years" +
-     sort 'off' shows the Featured-first view. The sort counts as a
-     filter only once applied (Tamim, 2026-11-09): the default
-     "Newest" label is the section's order, not an applied sort. */
-  const isFiltered = activeFilter !== null || activeYear !== null || sortMode !== 'off';
+  /* "Filtered" = a language filter, a year filter, a search query,
+     OR an APPLIED sort is active. Any of these turns Featured priority
+     OFF (one flat list, sorted as chosen). */
+  const isFiltered =
+    activeFilter !== null ||
+    activeYear !== null ||
+    sortMode !== 'off' ||
+    normalizedQuery.length > 0;
 
   /* Years present in the data (pushedAt), derived live — never
      hardcoded. A repo pushed in a new year adds that year on the
@@ -794,10 +825,22 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
       : repos.filter((r) => {
           if (activeFilter && !getRepoKeys(r, langMap[r.name]).has(activeFilter)) return false;
           if (activeYear !== null && yearOf(r.pushedAt) !== activeYear) return false;
+          if (normalizedQuery) {
+            const haystack = [
+              r.name,
+              formatName(r.name),
+              r.description || '',
+              ...(Array.isArray(r.languages) ? r.languages : []),
+              ...(Array.isArray(r.topics) ? r.topics : []),
+            ]
+              .join(' ')
+              .toLowerCase();
+            if (!haystack.includes(normalizedQuery)) return false;
+          }
           return true;
         });
     return sortRepos(list, sortDir);
-  }, [repos, moreRepos, isFiltered, activeFilter, activeYear, langMap, sortDir]);
+  }, [repos, moreRepos, isFiltered, activeFilter, activeYear, normalizedQuery, langMap, sortDir]);
 
   /* The filter is shared with the Skills section — one filter
      state, owned by App. The initial visible count depends on the
@@ -836,7 +879,16 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
       }
     }
     setVisibleCount(isFiltered || featured.length === 0 ? INITIAL_COUNT : 0);
-  }, [activeFilter, activeYear, sortMode, featured.length, isFiltered, filtered.length, loading]);
+  }, [
+    activeFilter,
+    activeYear,
+    sortMode,
+    normalizedQuery,
+    featured.length,
+    isFiltered,
+    filtered.length,
+    loading,
+  ]);
 
   /* Persist the ALL-state expansion (see above): every change to
      the count is written, so a reload restores it. Only the ALL
@@ -909,11 +961,21 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
     smoothScrollTo(top);
   };
 
+  const showControls = !loading && !error && repos.length > 0;
+
   return (
     <SectionWrapper
       id="projects"
       title="Projects"
       subtitle="Auto-synced from GitHub — what I've been building."
+      headerRight={
+        showControls ? (
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <YearDropdown years={yearOptions} value={activeYear} onChange={setActiveYear} />
+            <SortToggle sortMode={sortMode} onToggle={handleSortToggle} />
+          </div>
+        ) : null
+      }
     >
       {/* Faint emerald glow near Projects — same restraint as the hero. */}
       <div className="pointer-events-none absolute inset-0 bg-projects-glow" aria-hidden />
@@ -940,81 +1002,43 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
       {/* Content */}
       {!loading && !error && repos.length > 0 && (
         <>
-          {/* Controls — FIRST, directly under the section heading,
-              BEFORE the Featured block (Tamim, binding: the filters
-              must sit before Featured, where the chips were before
-              the Featured redesign — never below it).
-              LAYOUT (Tamim, 2026-11-09): the Year + sort glass
-              cluster shares the SUBTITLE row, right-aligned and
-              vertically centred on the subtitle text — the old
-              layout left that row's right half empty and the
-              controls on their own row below it, pushing the chips
-              and cards down by a full row. The subtitle is rendered
-              by SectionWrapper (shared with every section, not
-              touched here), so the cluster is pulled up over the
-              header's bottom margin with a negative top margin —
-              the margin is empty space, so nothing overlaps.
-              Geometry, measured live at 1280px: subtitle 24px tall,
-              header bottom margin 56px, controls 50px tall, so the
-              pull-up that centres the controls on the subtitle is
-              56 + 12 + 25 = 93px. Re-check that number if the
-              subtitle copy ever changes length.
-              RESPONSIVE: below lg the subtitle and the cluster
-              cannot share a row — on a 390px phone the subtitle
-              wraps to two lines and the cluster is 249px wide, and
-              even at 768px only 22px would separate the subtitle
-              text from the cluster. So below lg the cluster stacks
-              UNDER the subtitle, right-aligned, 12px below it
-              (-mt-7 under the 40px header margin on mobile,
-              sm:-mt-11 under the 56px margin from sm up) — the
-              same reclaimed gap, no squeeze, no overlap. From lg
-              up (1024px: ~238px of clear air between subtitle text
-              and cluster) it sits on the subtitle row.
-              The language chips row sits below the cluster in both
-              layouts and moves up with it — that is the space being
-              reclaimed. */}
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.3 }}
-            className="-mt-7 mb-8 sm:-mt-11 lg:-mt-[93px]"
+            className="mb-8 space-y-4"
           >
-            <div className="mb-4 flex justify-end">
-              <div className="flex items-center gap-2">
-                <YearDropdown years={yearOptions} value={activeYear} onChange={setActiveYear} />
-                <SortToggle sortMode={sortMode} onToggle={handleSortToggle} />
-              </div>
+            {/* Compact search box */}
+            <div className="relative max-w-sm">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-dim"
+                aria-hidden
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search projects, topics, or stack…"
+                aria-label="Search projects"
+                className="contact-input w-full rounded-xl border border-glass/10 bg-glass/[0.04] py-2.5 pl-10 pr-9 text-sm text-heading placeholder:text-muted-dim focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/25"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear project search"
+                  className="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-dim transition-colors hover:text-heading"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              )}
             </div>
-            {/* Language chips — MOBILE (below sm): one horizontally
-                scrollable row (Tier 4, item 19). The 12 chips wrapped
-                into 3 rows on a 390px phone (~154px tall) and pushed
-                Featured ~110px down the page. Now the strip is a
-                single row with native horizontal scroll, a hidden
-                scrollbar, and a right-edge fade so the cut-off last
-                chip reads as "more to the right". Chips keep their
-                size (shrink-0 on FilterChip), order, styles and
-                44px+ targets; "All" stays first at the left.
-                DESKTOP (sm+): unchanged — flex-wrap, no scroll,
-                no mask, no extra padding (verified byte-identical
-                layout in the after-check). The py-1 on mobile is
-                breathing room for the focus ring / hover lift /
-                glow, which overflow-x would otherwise clip.
-                Keyboard: the chips are native buttons, so Tab moves
-                through them and the browser scrolls the focused
-                chip into view on its own. */}
             <div
               role="group"
               aria-label="Filter projects by language"
               className="flex flex-nowrap gap-2 overflow-x-auto py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,black_88%,transparent_100%)] sm:flex-wrap sm:overflow-visible sm:py-0 sm:[mask-image:none]"
             >
-              {/* W4: show the row whenever there is anything to
-                  show or clear — the old `languages.length > 2`
-                  gate hid the whole row (including "All") when the
-                  data had exactly one language, leaving an active
-                  filter with no visible chip and no way to clear
-                  it here. `languages` is ['All', ...allLangs], so
-                  length > 1 means at least one real language. */}
               {(languages.length > 1 || activeFilter !== null) && (
                 <>
                   {languages.map((lang) => {
@@ -1026,6 +1050,7 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
                         active={activeFilter === key}
                         filterKey={key}
                         onClick={handleFilterChip}
+                        reduceMotion={reduceMotion}
                       />
                     );
                   })}
@@ -1035,6 +1060,7 @@ function ProjectsSectionInner({ repos, featured, loading, error, activeFilter, o
                       active
                       filterKey={null}
                       onClick={handleFilterChip}
+                      reduceMotion={reduceMotion}
                     />
                   )}
                 </>

@@ -583,7 +583,7 @@ export function PhotoLightbox({
         );
         setZoom(nextZoom);
         const pinch = pinchRef.current;
-        if (canNavigate && pinch.frame) {
+        if (shape === 'rect' && pinch.frame) {
           const midX = (a.x + b.x) / 2 - pinch.frame.cx;
           const midY = (a.y + b.y) / 2 - pinch.frame.cy;
           const ratio = nextZoom / pinch.startZoom;
@@ -1006,8 +1006,8 @@ export function PhotoLightbox({
              transition animates it like the inner zoom, and is
              off while panning/pinching so the scale tracks the
              fingers 1:1). The rect frame never scales. */
-          style={canNavigate ? undefined : { transform: `scale(${frameScale})` }}
-          className={`${photoFrameClass} ${canNavigate ? '' : panning || pinching ? '' : zoomTransition} touch-none`}
+          style={shape === 'circle' ? { transform: `scale(${frameScale})` } : undefined}
+          className={`${photoFrameClass} ${shape === 'rect' ? '' : panning || pinching ? '' : zoomTransition} touch-none`}
         >
           {canNavigate ? (
             /* Drag track: three cells in a row — previous /

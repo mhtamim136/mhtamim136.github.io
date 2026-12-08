@@ -1,7 +1,7 @@
-import { Suspense, lazy, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { portfolio } from './data/portfolio';
 import { Navbar } from './components/Navbar';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -40,6 +40,9 @@ const ServicesSection = lazy(() =>
 const ContactSection = lazy(() =>
   import('./sections/ContactSection').then((m) => ({ default: m.ContactSection }))
 );
+const CommandPalette = lazy(() =>
+  import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette }))
+);
 
 function SectionFallback() {
   return (
@@ -70,6 +73,19 @@ export default function App() {
      same data, and the pills and the filter chips always agree. */
   const { repos, featured, loading, error } = useGitHubRepos();
   const [projectFilter, setProjectFilter] = useState(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  /* Ctrl+K / ⌘K shortcut to toggle the Command Palette. */
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   /* Skip link target: move keyboard focus into <main> so the next
      Tab starts in the content, not back at the nav. preventScroll:
@@ -90,7 +106,7 @@ export default function App() {
         <a
           href="#main"
           onClick={skipToContent}
-          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[70] focus-visible:rounded-lg focus-visible:bg-card focus-visible:px-4 focus-visible:py-2.5 focus-visible:text-sm focus-visible:font-medium focus-visible:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[70] focus-visible:rounded-lg focus-visible:bg-surface-elevated focus-visible:px-4 focus-visible:py-2.5 focus-visible:text-sm focus-visible:font-medium focus-visible:text-heading focus-visible:shadow-glass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Skip to content
         </a>
@@ -116,6 +132,7 @@ export default function App() {
           activeId={activeId}
           isDark={isDark}
           onThemeToggle={toggle}
+          onOpenPalette={() => setPaletteOpen(true)}
         />
 
         {/* tabIndex -1: the skip-link target. The ring is suppressed
@@ -172,6 +189,19 @@ export default function App() {
         <Footer />
 
         <ScrollToTop />
+
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {paletteOpen && (
+              <CommandPalette
+                onClose={() => setPaletteOpen(false)}
+                isDark={isDark}
+                onThemeToggle={toggle}
+                repos={repos}
+              />
+            )}
+          </AnimatePresence>
+        </Suspense>
 
         {/* Vercel Analytics (visitors) + Speed Insights (Core Web Vitals) */}
         <Analytics />

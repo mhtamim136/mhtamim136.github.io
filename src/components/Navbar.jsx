@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   BookOpen,
   ChevronRight,
@@ -12,6 +12,7 @@ import {
   Layers,
   Mail,
   Menu,
+  Search,
   Trophy,
   User,
   X,
@@ -47,7 +48,7 @@ const iconProps = {
 };
 
 const navItemBase =
-  'relative flex shrink-0 items-center justify-center rounded-xl p-3 transition-all duration-300 ease-out sm:p-3';
+  'relative flex shrink-0 items-center justify-center rounded-xl p-3 transition-all duration-300 ease-out';
 
 /** Hover: subtle lift, soft translucent pill — glass-friendly.
     The look lives in index.css (.nav-item-hover), gated to
@@ -86,15 +87,8 @@ const navDividerClass = 'mx-1 h-6 w-px shrink-0 bg-glass/[0.1]';
 
 const navItemIdle = 'text-muted-dim';
 
-/* Profile Card — Tamim's standalone profile-card page, verified
-   live (https://mhtamim136.github.io/profile-card/). It is not in
-   portfolio.contacts, so the URL is a constant, not a contact key. */
-const PROFILE_CARD_URL = 'https://mhtamim136.github.io/profile-card/';
-
 /* Overlay footer socials — mirrors Footer's curated list (GitHub,
-   X, email) plus the Profile Card button; no LinkedIn — Tamim
-   has none. Missing keys are skipped, never rendered as dead
-   links. */
+   X, email, Profile Card); no LinkedIn — Tamim has none. */
 const overlaySocials = [
   {
     key: 'github',
@@ -121,7 +115,7 @@ const overlaySocials = [
     key: 'profile-card',
     label: 'Profile Card',
     Icon: IdCard,
-    getHref: () => PROFILE_CARD_URL,
+    getHref: (c) => c.profileCard,
     external: true,
   },
 ];
@@ -151,7 +145,15 @@ const overlaySocials = [
 /* W16: name + contacts arrive as props from App (like `items`),
    so this component has one source of truth — the direct
    portfolio import is gone. */
-export function Navbar({ items, name, contacts, activeId, isDark, onThemeToggle }) {
+export function Navbar({
+  items,
+  name,
+  contacts,
+  activeId,
+  isDark,
+  onThemeToggle,
+  onOpenPalette,
+}) {
   const [tip, setTip] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -316,6 +318,26 @@ export function Navbar({ items, name, contacts, activeId, isDark, onThemeToggle 
         {/* Divider */}
         <div className={navDividerClass} aria-hidden />
 
+        {/* Command Palette quick trigger */}
+        {onOpenPalette && (
+          <button
+            type="button"
+            onClick={() => {
+              hideTip();
+              onOpenPalette();
+            }}
+            onMouseEnter={(e) => showTip(e, 'Quick search (Ctrl+K)')}
+            onMouseLeave={hideTip}
+            onFocus={(e) => showTip(e, 'Quick search (Ctrl+K)')}
+            onBlur={hideTip}
+            aria-label="Open quick command palette"
+            className={`${navItemBase} ${navItemIdle} ${navItemHover}`}
+          >
+            <Search {...iconProps} aria-hidden />
+            <span className="sr-only">Command palette</span>
+          </button>
+        )}
+
         {/* Theme toggle */}
         <div
           className="shrink-0"
@@ -330,15 +352,22 @@ export function Navbar({ items, name, contacts, activeId, isDark, onThemeToggle 
       </nav>
 
       {/* Instant tooltip, below the pill, under the hovered icon */}
-      {tip && (
-        <span
-          aria-hidden
-          style={{ left: tip.x }}
-          className="pointer-events-none absolute top-full z-50 mt-1 -translate-x-1/2 whitespace-nowrap rounded-md bg-card px-2.5 py-1 text-xs font-medium text-heading shadow-lg ring-1 ring-glass/10"
-        >
-          {tip.label}
-        </span>
-      )}
+      <AnimatePresence>
+        {tip && (
+          <motion.span
+            key="nav-tip"
+            aria-hidden
+            initial={reduceMotion ? false : { opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0, left: tip.x }}
+            exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.14, ease: 'easeOut' }}
+            style={{ left: tip.x }}
+            className="pointer-events-none absolute top-full z-50 mt-1 -translate-x-1/2 whitespace-nowrap rounded-md bg-surface-elevated/95 px-2.5 py-1 text-xs font-medium text-heading shadow-lg ring-1 ring-glass/10 backdrop-blur-md"
+          >
+            {tip.label}
+          </motion.span>
+        )}
+      </AnimatePresence>
 
       {/* Mobile full-screen menu — portalled to document.body (see
           the note above: the header's transform would trap a fixed

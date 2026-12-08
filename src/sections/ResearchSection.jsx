@@ -1,65 +1,125 @@
-import { memo, useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Check, ChevronDown, ChevronUp, Code2, Copy, ExternalLink, Globe } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
 import { SectionWrapper } from '../components/SectionWrapper';
 import { Card } from '../components/Card';
 import { AwardChip } from '../components/AwardChip';
 import { Button } from '../components/Button';
 import { externalLinkProps } from '../utils/links';
+import { copyToClipboard } from '../utils/clipboard';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import './HeroCtaFill.css';
 
-/**
- * Research & Publications — conference papers: the
- * published / presented papers first (Evaluating, Predicting,
- * Navigating), then the 3 under-review submissions (QPAIN,
- * GraNeXt, OCT-C8) below — Tamim's order, so an employer sees
- * the verified work first. Title + authorship + venue + date
- * per paper, copied exactly from the final CV; nothing is
- * paraphrased and no abstract or impact line is invented. A
- * status pill appears only where one is set (the 3 under-review
- * papers' "Under review", the ICCA paper's "Publication
- * forthcoming" — the CV marks it forthcoming, so there is no
- * link to show yet); Navigating & Predicting carry no status
- * pill by Tamim's call, since their ResearchGate links are his
- * own uploads rather than official publisher links. An award
- * chip appears only where one is set (Predicting's Best Poster
- * Award, 2nd Place — it links to the official ICCTASS
- * conference page, not to the paper page). The chip itself is
- * components/AwardChip, shared with Honors & Awards so the two
- * places can never drift apart. One link button
- * renders per entry in the paper's `links` array, in order:
- * Navigating carries BOTH the AIUB official student-research
- * page (first) and ResearchGate, Predicting AIUB + ResearchGate.
- * Only 4 papers show at first (Tamim: all 6 at once feels heavy)
- * — "Show N more" reveals the next 4, "Show less" collapses back
- * to 4. The button names the next batch's size, so with 6 papers
- * it reads "Show 2 more".
- */
-
 /* Papers shown before "Show more" — 4 at a time (Tamim). */
 const PAGE_SIZE = 4;
-/* Persisted "Show more" expansion (Tamim, 2026-12-03 — same pattern
-   as ProjectsSection): the count survives a reload, so a refresh no
-   longer collapses the list back to 4 — and the page keeps its
-   height, so the scroll restore lands on the same section instead
-   of jumping. The count is read synchronously in the lazy
-   initializer (before first paint), so the list renders expanded
-   from the start: no collapsed → expanded flash, and the
-   scroll-restore hook's height gate sees the correct height.
-   sessionStorage (not localStorage): the expansion belongs to this
-   tab's session. Only a positive finite number counts; anything
-   else falls back to PAGE_SIZE. Clamped to the list length (the
-   list may have shrunk since it was saved). */
 const SHOW_MORE_KEY = 'portfolio_research_visible_count';
+
+function extractYear(dateStr) {
+  const m = String(dateStr || '').match(/\b(20\d{2})\b/);
+  return m ? m[1] : new Date().getFullYear().toString();
+}
+
+function makeCiteKey(paper) {
+  const firstWord =
+    String(paper.title || 'paper')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .trim()
+      .split(/\s+/)[0] || 'paper';
+  return `tamim${extractYear(paper.date)}${firstWord}`;
+}
+
+function buildBibtex(paper) {
+  const key = makeCiteKey(paper);
+  const year = extractYear(paper.date);
+  const lines = [
+    `@inproceedings{${key},`,
+    `  title     = {${paper.title}},`,
+    `  author    = {Murad Hasan Tamim},`,
+    `  booktitle = {${paper.venue}},`,
+    `  year      = {${year}},`,
+  ];
+  if (paper.status) {
+    lines.push(`  note      = {${paper.status}},`);
+  }
+  lines.push('}');
+  return lines.join('\n');
+}
+
+function CiteButton({ paper }) {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
+  const reduceMotion = useReducedMotion() ?? false;
+
+  useEffect(
+    () => () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    },
+    []
+  );
+
+  const handleCopy = useCallback(async () => {
+    const ok = await copyToClipboard(buildBibtex(paper));
+    if (!ok) return;
+    setCopied(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setCopied(false), 2000);
+  }, [paper]);
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-label={copied ? 'BibTeX citation copied' : `Copy BibTeX citation for ${paper.title}`}
+      className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2.5 text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+        copied
+          ? 'border-success/40 bg-success/10 text-success'
+          : 'border-glass/10 bg-glass/[0.04] text-muted hover:border-accent/25 hover:bg-glass/[0.07] hover:text-heading'
+      }`}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        {copied ? (
+          <motion.span
+            key="check"
+            initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : { scale: 0.6, opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="inline-flex"
+          >
+            <Check className="h-3.5 w-3.5" aria-hidden />
+          </motion.span>
+        ) : (
+          <motion.span
+            key="copy"
+            initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : { scale: 0.6, opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="inline-flex"
+          >
+            <Copy className="h-3.5 w-3.5" aria-hidden />
+          </motion.span>
+        )}
+      </AnimatePresence>
+      <span>{copied ? 'BibTeX copied' : 'Cite (BibTeX)'}</span>
+    </button>
+  );
+}
+
+const FILTERS = [
+  { key: 'all', label: 'All' },
+  { key: 'first-author', label: '1st Author' },
+  { key: 'under-review', label: 'Under Review' },
+];
 
 function ResearchSectionInner() {
   const { research } = portfolio;
   const reduceMotion = useReducedMotion() ?? false;
-  /* Fine pointer only — same gate as Services/Projects: a touch
-     tap must not leave the row lifted. */
   const finePointer = useMediaQuery('(pointer: fine)');
+  const [filter, setFilter] = useState('all');
+
   const [visibleCount, setVisibleCount] = useState(() => {
     try {
       const raw = sessionStorage.getItem(SHOW_MORE_KEY);
@@ -72,18 +132,36 @@ function ResearchSectionInner() {
     }
     return PAGE_SIZE;
   });
-  /* Persist the expansion (see above): every change to the count is
-     written, so a reload restores it. "Show less" sets the count
-     back to PAGE_SIZE, so the next write stores that — no stale
-     expanded value is ever left behind. */
+
   useEffect(() => {
     try {
       sessionStorage.setItem(SHOW_MORE_KEY, String(visibleCount));
     } catch {
-      /* Storage unavailable (private mode, full) — the next reload
-         simply starts collapsed, as before. */
+      /* Storage unavailable */
     }
   }, [visibleCount]);
+
+  const filterCounts = useMemo(
+    () => ({
+      all: research.length,
+      'first-author': research.filter((p) => p.role.toLowerCase().includes('1st')).length,
+      'under-review': research.filter((p) => p.status === 'Under review').length,
+    }),
+    [research]
+  );
+
+  const filteredPapers = useMemo(() => {
+    if (filter === 'first-author') {
+      return research.filter((p) => p.role.toLowerCase().includes('1st'));
+    }
+    if (filter === 'under-review') {
+      return research.filter((p) => p.status === 'Under review');
+    }
+    return research;
+  }, [research, filter]);
+
+  const isAll = filter === 'all';
+  const shownPapers = isAll ? filteredPapers.slice(0, visibleCount) : filteredPapers;
   const expanded = visibleCount >= research.length;
   const nextBatch = Math.min(PAGE_SIZE, research.length - visibleCount);
 
@@ -91,74 +169,142 @@ function ResearchSectionInner() {
     <SectionWrapper
       id="research"
       title="Research & Publications"
-      subtitle="Conference papers and publications."
-    >
-      <ol id="research-list" className="space-y-6">
-        {research.slice(0, visibleCount).map((paper, idx) => (
-          <motion.li
-            key={paper.title}
-            initial={reduceMotion ? false : { opacity: 0, x: -8 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ delay: idx * 0.08, duration: 0.35 }}
-            whileHover={reduceMotion || !finePointer ? undefined : { y: -4 }}
-          >
-            <Card className="p-5 sm:p-6">
-              <div className="flex gap-4 sm:gap-5">
-                {/* Publication number — the list reads like a
-                    bibliography, not another timeline. */}
-                <span
-                  aria-hidden
-                  className="font-display text-xl font-semibold text-accent/50 sm:text-2xl"
-                >
-                  {String(idx + 1).padStart(2, '0')}
+      subtitle="Conference papers, submissions, and reproducible research artifacts."
+      headerRight={
+        <div
+          role="group"
+          aria-label="Filter research papers"
+          className="inline-flex flex-wrap gap-1.5 rounded-xl border border-glass/10 bg-glass/[0.03] p-1"
+        >
+          {FILTERS.map(({ key, label }) => {
+            const active = filter === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setFilter(key)}
+                aria-pressed={active}
+                className={`relative rounded-lg px-3 py-2 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm ${
+                  active ? 'text-accent' : 'text-muted hover:text-heading'
+                }`}
+              >
+                {active &&
+                  (reduceMotion ? (
+                    <span
+                      aria-hidden
+                      className="tone-accent absolute inset-0 rounded-lg border border-accent/40 bg-accent/15 shadow-accent-glow"
+                    />
+                  ) : (
+                    <motion.span
+                      layoutId="research-filter-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      aria-hidden
+                      className="tone-accent absolute inset-0 rounded-lg border border-accent/40 bg-accent/15 shadow-accent-glow"
+                    />
+                  ))}
+                <span className="relative z-10">
+                  {label} <span className="opacity-70">({filterCounts[key]})</span>
                 </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
-                      {paper.role}
+              </button>
+            );
+          })}
+        </div>
+      }
+    >
+      <ol id="research-list" className="space-y-5">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {shownPapers.map((paper, idx) => {
+            const isUnderReview = paper.status === 'Under review';
+            const statusStyle = isUnderReview
+              ? 'border-research/30 bg-research/10 text-research'
+              : 'border-accent/30 bg-accent/10 text-accent';
+
+            return (
+              <motion.li
+                key={paper.title}
+                layout={!reduceMotion}
+                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={
+                  reduceMotion
+                    ? { opacity: 0, transition: { duration: 0 } }
+                    : { opacity: 0, y: -6, transition: { duration: 0.2 } }
+                }
+                transition={{ delay: Math.min(idx, 3) * 0.05, duration: 0.3 }}
+                whileHover={reduceMotion || !finePointer ? undefined : { y: -4 }}
+              >
+                <Card className="p-5 sm:p-6">
+                  <div className="flex gap-4 sm:gap-5">
+                    <span
+                      aria-hidden
+                      className="font-display text-xl font-semibold tabular-nums text-accent/50 sm:text-2xl"
+                    >
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
-                    {paper.award?.url && <AwardChip award={paper.award} />}
-                    {paper.status && (
-                      <span className="rounded-full border border-glass/10 bg-glass/[0.04] px-2.5 py-0.5 text-xs font-medium text-muted">
-                        {paper.status}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mt-3 text-base font-semibold leading-snug text-heading sm:text-lg">
-                    {paper.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-muted">
-                    {paper.venue} · {paper.date}
-                  </p>
-                  {(paper.links ?? []).length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {(paper.links ?? []).map((paperLink) => (
-                        <Button
-                          key={paperLink.label}
-                          {...externalLinkProps(paperLink.url)}
-                          variant="secondary"
-                          className="hero-cta-fill hero-cta-fill--ghost"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                          {paperLink.label}
-                        </Button>
-                      ))}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
+                          {paper.role}
+                        </span>
+                        {paper.award?.url && <AwardChip award={paper.award} />}
+                        {paper.status && (
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusStyle}`}
+                          >
+                            {paper.status}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-3 text-base font-semibold leading-snug text-heading sm:text-lg">
+                        {paper.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm text-muted">
+                        {paper.venue} · {paper.date}
+                      </p>
+                      <div className="mt-4 flex flex-wrap items-center gap-2">
+                        {(paper.links ?? []).map((paperLink) => (
+                          <Button
+                            key={paperLink.label}
+                            {...externalLinkProps(paperLink.url)}
+                            variant="secondary"
+                            className="hero-cta-fill hero-cta-fill--ghost"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                            {paperLink.label}
+                          </Button>
+                        ))}
+                        {paper.repoUrl && (
+                          <Button
+                            {...externalLinkProps(paper.repoUrl)}
+                            variant="secondary"
+                            className="hero-cta-fill hero-cta-fill--ghost"
+                          >
+                            <Code2 className="h-3.5 w-3.5" aria-hidden />
+                            Code
+                          </Button>
+                        )}
+                        {paper.demoUrl && (
+                          <Button
+                            {...externalLinkProps(paper.demoUrl)}
+                            variant="secondary"
+                            className="hero-cta-fill hero-cta-fill--ghost"
+                          >
+                            <Globe className="h-3.5 w-3.5" aria-hidden />
+                            Live demo
+                          </Button>
+                        )}
+                        <CiteButton paper={paper} />
+                      </div>
                     </div>
-                  )}
-                </div>
-              </div>
-            </Card>
-          </motion.li>
-        ))}
+                  </div>
+                </Card>
+              </motion.li>
+            );
+          })}
+        </AnimatePresence>
       </ol>
-      {research.length > PAGE_SIZE && (
+      {isAll && research.length > PAGE_SIZE && (
         <div className="mt-8 flex justify-center">
-          {/* Native button, not the shared Button: that component is
-              an anchor by design (every call site is a link), and
-              this toggle is an action, not a link. Text-style on
-              purpose — the papers are the content, the toggle is
-              the way past them. */}
           <button
             type="button"
             onClick={() => setVisibleCount(expanded ? PAGE_SIZE : visibleCount + PAGE_SIZE)}

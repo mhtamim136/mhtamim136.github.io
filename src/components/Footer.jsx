@@ -42,12 +42,6 @@ const statementWords = [
   { text: 'together', className: 'text-gradient' },
 ];
 
-/* Profile Card — Tamim's standalone profile-card page, verified
-   live (https://mhtamim136.github.io/profile-card/). It is not in
-   portfolio.contacts, so the URL is a constant, not a contact key.
-   Same button as the mobile overlay menu's Profile Card. */
-const PROFILE_CARD_URL = 'https://mhtamim136.github.io/profile-card/';
-
 /* Curated professional identities only. Missing keys are skipped,
    never rendered as dead links. */
 const socials = [
@@ -76,7 +70,7 @@ const socials = [
     key: 'profile-card',
     label: 'Profile Card',
     Icon: IdCard,
-    getHref: () => PROFILE_CARD_URL,
+    getHref: (c) => c.profileCard,
     external: true,
   },
 ];
@@ -114,7 +108,7 @@ function FooterInner() {
         >
           <h2
             ref={statementRef}
-            className="font-display text-4xl font-bold tracking-tight leading-[1.6] sm:leading-[1.6] lg:leading-[1.6] text-heading sm:text-5xl lg:text-6xl"
+            className="font-display text-4xl font-bold leading-[1.6] tracking-tight text-heading sm:text-5xl lg:text-6xl"
           >
             {statementInView ? (
               <BlurWords words={statementWords} />

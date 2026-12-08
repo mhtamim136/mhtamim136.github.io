@@ -24,6 +24,13 @@ export const GITHUB_USERNAME = 'mhtamim136';
  *  the build-time snapshot only and never attempt /api/projects. */
 export const GITHUB_PAGES_HOST = 'mhtamim136.github.io';
 
+/** Public repos intentionally excluded from the portfolio showcase. */
+export const EXCLUDED_REPOS = new Set([
+  'mhtamim136', // GitHub profile README repo
+  'mhtamim136.github.io', // This portfolio site itself
+  'skills-introduction-to-github', // GitHub Skills onboarding starter repo
+]);
+
 /** Hide languages below 2% of a repo's total bytes. */
 export const MIN_LANGUAGE_PERCENT = 2;
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { GITHUB_USERNAME, GITHUB_PAGES_HOST } from '../utils/githubShared.js';
+import { GITHUB_USERNAME, GITHUB_PAGES_HOST, EXCLUDED_REPOS } from '../utils/githubShared.js';
 
 const CACHE_KEY = `gh_repos_${GITHUB_USERNAME}`;
 const CACHE_TTL = 15 * 60 * 1000; // 15 minutes
@@ -66,7 +66,11 @@ export function useGitHubRepos() {
       if (!data || Array.isArray(data)) return false;
       if (!Array.isArray(data.repos)) return false;
       if (!Array.isArray(data.featured)) return false;
-      setRepos(data.repos);
+      setRepos(
+        data.repos.filter(
+          (r) => r && typeof r.name === 'string' && !EXCLUDED_REPOS.has(r.name.toLowerCase())
+        )
+      );
       setFeatured(data.featured);
       return true;
     }

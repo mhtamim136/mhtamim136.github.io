@@ -21,6 +21,10 @@ export default {
           dim: 'rgb(var(--muted-dim) / <alpha-value>)',
         },
         glass: 'rgb(var(--glass) / <alpha-value>)',
+        error: 'rgb(var(--error) / <alpha-value>)',
+        success: 'rgb(var(--success) / <alpha-value>)',
+        gold: 'rgb(var(--gold) / <alpha-value>)',
+        research: 'rgb(var(--research) / <alpha-value>)',
       },
       fontFamily: {
         /* Variable fonts from @fontsource-variable, self-hosted.

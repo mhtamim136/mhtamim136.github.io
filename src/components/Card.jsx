@@ -19,6 +19,9 @@ export function Card({
      light that follows the pointer inside the card. Other cards
      (Skills, Services, Experience) never get it. */
   spotlight = false,
+  /* Opt-in 1px border spotlight (featured project cards): tracks
+     the pointer around the card rim. */
+  borderSpotlight = false,
   ...motionProps
 }) {
   const ref = useRef(null);
@@ -59,14 +62,14 @@ export function Card({
         mouseX.set(x);
         mouseY.set(y);
       }
-      /* Spotlight position for the ::before radial gradient.
+      /* Spotlight position for the ::before / ::after radial gradients.
          Style writes only — no layout work. */
-      if (spotlight) {
+      if (spotlight || borderSpotlight) {
         el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
         el.style.setProperty('--my', `${e.clientY - rect.top}px`);
       }
     },
-    [mouseX, mouseY, spotlight, reduceMotion]
+    [mouseX, mouseY, spotlight, borderSpotlight, reduceMotion]
   );
 
   const handleMouseLeave = useCallback(() => {
@@ -84,7 +87,7 @@ export function Card({
   return (
     <motion.div
       ref={ref}
-      className={`${base} ${glow} ${spotlight ? 'card-spotlight' : ''} ${className}`}
+      className={`${base} ${glow} ${spotlight ? 'card-spotlight' : ''} ${borderSpotlight ? 'card-border-spotlight' : ''} ${className}`}
       style={{
         rotateX: reduceMotion ? 0 : rotateX,
         rotateY: reduceMotion ? 0 : rotateY,

@@ -58,9 +58,13 @@ export function Avatar({ src, manifest, alt, className = '' }) {
           className={`absolute -inset-1 rounded-full bg-gradient-to-br from-accent via-[var(--gradient-via)] to-[var(--gradient-to)] opacity-60 blur-md ${hoverGlow} ${reduceMotion ? '' : 'avatar-glow-float'}`}
           aria-hidden
         />
-        {/* Gradient border ring */}
+        {/* Gradient border ring — slow conic rotation when motion is allowed */}
         <div
-          className="absolute -inset-[3px] rounded-full bg-gradient-to-br from-accent via-[var(--gradient-via)] to-[var(--gradient-to)] opacity-80"
+          className={`absolute -inset-[3px] rounded-full opacity-80 ${reduceMotion ? '' : 'avatar-ring-spin'}`}
+          style={{
+            background:
+              'conic-gradient(from 0deg, rgb(var(--accent)), var(--gradient-via), var(--gradient-to), rgb(var(--accent)))',
+          }}
           aria-hidden
         />
         {/* White/dark gap ring between border and image */}

@@ -1,11 +1,13 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FaGithub, FaInstagram, FaFacebook, FaDiscord } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { FiGlobe } from 'react-icons/fi';
 import { MdEmail } from 'react-icons/md';
 import { Send, AlertCircle, ArrowLeft, Loader2, Copy, Check } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
+import { copyToClipboard } from '../utils/clipboard';
+import { CONTACT_MAX_MESSAGE } from '../utils/contactValidation';
 import { SectionWrapper } from '../components/SectionWrapper';
 import { Button } from '../components/Button';
 import { Magnetic } from '../components/Magnetic';
@@ -76,7 +78,7 @@ function FloatingField({
     multiline ? 'resize-none pb-3' : 'pb-2.5'
   } ${
     error
-      ? 'border-red-400/60 focus:border-red-400/80 focus:ring-red-400/20'
+      ? 'border-error/60 focus:border-error/80 focus:ring-error/20'
       : 'border-glass/[0.08] hover:border-glass/[0.14]'
   }`;
   const labelClass = `pointer-events-none absolute left-4 top-2 origin-[0] text-[0.6875rem] font-medium uppercase tracking-wider transition-all duration-200 ${
@@ -84,44 +86,68 @@ function FloatingField({
       ? ''
       : 'peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal peer-placeholder-shown:font-normal'
   } peer-focus:top-2 peer-focus:text-[0.6875rem] peer-focus:uppercase peer-focus:tracking-wider peer-focus:font-medium ${
-    error ? 'text-red-400' : 'text-muted-dim peer-focus:text-accent'
+    error ? 'text-error' : 'text-muted-dim peer-focus:text-accent'
   }`;
   return (
     <div className="relative">
-      {multiline ? (
-        <textarea
-          id={id}
-          name={name}
-          value={value}
-          onChange={onChange}
-          placeholder=" "
-          autoComplete="off"
-          rows={rows ?? 5}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${id}-error` : undefined}
-          className={fieldClass}
+      <div className="relative overflow-hidden rounded-xl">
+        {multiline ? (
+          <textarea
+            id={id}
+            name={name}
+            value={value}
+            onChange={onChange}
+            placeholder=" "
+            autoComplete="off"
+            rows={rows ?? 5}
+            aria-invalid={!!error}
+            aria-describedby={error ? `${id}-error` : undefined}
+            className={fieldClass}
+          />
+        ) : (
+          <input
+            id={id}
+            name={name}
+            type={type}
+            value={value}
+            onChange={onChange}
+            placeholder=" "
+            autoComplete={autoComplete}
+            aria-invalid={!!error}
+            aria-describedby={error ? `${id}-error` : undefined}
+            className={fieldClass}
+          />
+        )}
+        <label htmlFor={id} className={labelClass}>
+          {label}
+        </label>
+        {/* Subtle bottom accent sweep on focus */}
+        <span
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-center scale-x-0 transition-transform duration-300 ease-out peer-focus:scale-x-100 motion-reduce:transition-none ${
+            error ? 'bg-error' : 'bg-accent'
+          }`}
         />
-      ) : (
-        <input
-          id={id}
-          name={name}
-          type={type}
-          value={value}
-          onChange={onChange}
-          placeholder=" "
-          autoComplete={autoComplete}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${id}-error` : undefined}
-          className={fieldClass}
-        />
-      )}
-      <label htmlFor={id} className={labelClass}>
-        {label}
-      </label>
-      {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-red-400" role="alert">
-          {error}
-        </p>
+      </div>
+      {(error || (multiline && value.length > 0)) && (
+        <div className="mt-1.5 flex items-center justify-between gap-3">
+          {error ? (
+            <p id={`${id}-error`} className="text-xs text-error" role="alert">
+              {error}
+            </p>
+          ) : (
+            <span />
+          )}
+          {multiline && value.length > 0 && (
+            <span
+              className={`ml-auto text-[0.6875rem] tabular-nums ${
+                value.length > CONTACT_MAX_MESSAGE ? 'text-error' : 'text-muted-dim'
+              }`}
+            >
+              {value.length} / {CONTACT_MAX_MESSAGE}
+            </span>
+          )}
+        </div>
       )}
     </div>
   );
@@ -136,6 +162,7 @@ function FloatingField({
 function CopyEmailButton({ email }) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef(null);
+  const reduceMotion = useReducedMotion() ?? false;
 
   useEffect(
     () => () => {
@@ -145,31 +172,7 @@ function CopyEmailButton({ email }) {
   );
 
   const copy = useCallback(async () => {
-    /* Assigned on every path below before it is read (clipboard
-       success → true; execCommand result; inner failure → false),
-       so no initializer — `let ok = false` was a useless
-       assignment (eslint no-useless-assignment). */
-    let ok;
-    try {
-      await navigator.clipboard.writeText(email);
-      ok = true;
-    } catch {
-      /* Clipboard API unavailable (older browser / non-secure
-         context) — fall back to the classic execCommand path. */
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = email;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'absolute';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch {
-        ok = false;
-      }
-    }
+    const ok = await copyToClipboard(email);
     if (!ok) return;
     setCopied(true);
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -183,15 +186,43 @@ function CopyEmailButton({ email }) {
       aria-label={copied ? 'Email address copied' : 'Copy email address'}
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-3.5 text-xs font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
         copied
-          ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-400'
+          ? 'border-success/40 bg-success/10 text-success'
           : 'border-glass/10 bg-glass/[0.04] text-muted hover:border-accent/25 hover:text-accent'
       }`}
     >
-      {copied ? (
-        <Check className="h-3.5 w-3.5" aria-hidden />
-      ) : (
-        <Copy className="h-3.5 w-3.5" aria-hidden />
-      )}
+      <AnimatePresence mode="wait" initial={false}>
+        {copied ? (
+          <motion.span
+            key="check"
+            initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={
+              reduceMotion
+                ? { opacity: 0, transition: { duration: 0 } }
+                : { scale: 0.6, opacity: 0 }
+            }
+            transition={{ duration: 0.15 }}
+            className="inline-flex"
+          >
+            <Check className="h-3.5 w-3.5" aria-hidden />
+          </motion.span>
+        ) : (
+          <motion.span
+            key="copy"
+            initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={
+              reduceMotion
+                ? { opacity: 0, transition: { duration: 0 } }
+                : { scale: 0.6, opacity: 0 }
+            }
+            transition={{ duration: 0.15 }}
+            className="inline-flex"
+          >
+            <Copy className="h-3.5 w-3.5" aria-hidden />
+          </motion.span>
+        )}
+      </AnimatePresence>
       <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
     </button>
   );
@@ -242,9 +273,9 @@ function ContactSectionInner() {
                     the existing emerald ring; the panel scale-in
                     is unchanged. Under reduced motion both strokes
                     render at pathLength 1 instantly. */}
-                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/10">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-success/30 bg-success/10">
                   <svg
-                    className="h-8 w-8 text-emerald-400"
+                    className="h-8 w-8 text-success"
                     viewBox="0 0 32 32"
                     fill="none"
                     aria-hidden
@@ -339,7 +370,7 @@ function ContactSectionInner() {
                   <motion.div
                     initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="mt-4 flex items-start gap-2 rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-300"
+                    className="mt-4 flex items-start gap-2 rounded-lg border border-error/30 bg-error/10 px-4 py-3 text-sm text-error"
                     role="alert"
                   >
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />

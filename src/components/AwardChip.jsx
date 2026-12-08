@@ -12,7 +12,7 @@ export function AwardChip({ award }) {
     <a
       {...externalLinkProps(award.url)}
       title="Best Poster Award — 2nd Place, Track 4 (Media and Mass Communication), ICCTASS 2025"
-      className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent transition-colors hover:bg-accent/15"
+      className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-xs font-medium text-gold transition-colors hover:border-gold/50 hover:bg-gold/15"
     >
       <Trophy className="h-3 w-3" aria-hidden />
       {award.label}

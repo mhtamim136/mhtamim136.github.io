@@ -204,9 +204,8 @@ function HeroSectionInner() {
         initial={reduceMotion ? false : { scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ delay: 0.3, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        style={{ transformOrigin: 'left' }}
         className={`mt-2 h-[2px] w-16 rounded-full bg-gradient-to-r from-accent via-[var(--gradient-via)] to-[var(--gradient-to)] ${
-          hasImage ? 'mx-auto lg:mx-0' : 'mx-auto'
+          hasImage ? 'mx-auto origin-center lg:mx-0 lg:origin-left' : 'mx-auto origin-center'
         }`}
         aria-hidden
       />
@@ -334,7 +333,7 @@ function HeroSectionInner() {
       <section
         id="hero"
         ref={heroRef}
-        className="relative flex min-h-[88vh] flex-col justify-center py-20 sm:min-h-[85vh] sm:py-24"
+        className="relative flex min-h-[calc(100svh-5rem)] flex-col justify-center py-16 sm:min-h-[min(85vh,calc(100svh-5.25rem))] sm:py-20"
       >
         {/* Faint cyan glow behind the hero — depth, not decoration. */}
         <div className="pointer-events-none absolute inset-0 bg-hero-glow" aria-hidden />
@@ -382,7 +381,7 @@ function HeroSectionInner() {
     <section
       id="hero"
       ref={heroRef}
-      className="relative flex min-h-[88vh] flex-col justify-center py-20 sm:min-h-[85vh] sm:py-24"
+      className="relative flex min-h-[calc(100svh-5rem)] flex-col justify-center py-16 sm:min-h-[min(85vh,calc(100svh-5.25rem))] sm:py-20"
     >
       <div className="pointer-events-none absolute inset-0 bg-hero-glow" aria-hidden />
       <Container className="relative z-10 text-center">

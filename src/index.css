@@ -52,6 +52,12 @@
   /* Glass overlay tint — white in dark, dark in light */
   --glass: 255 255 255;
 
+  /* Semantic accents (WCAG AA on dark cards/surfaces) */
+  --error: 248 113 113; /* red-400 */
+  --success: 52 211 153; /* emerald-400 */
+  --gold: 251 191 36; /* amber-400 — honors/awards */
+  --research: 167 139 250; /* violet-400 — under-review / research accents */
+
   /* Pre-composed card surface */
   --card-bg: rgb(255 255 255 / 0.03);
   --card-border: rgb(255 255 255 / 0.08);
@@ -133,6 +139,12 @@
   --muted-dim: 82 101 122;
 
   --glass: 15 23 42;
+
+  /* Semantic accents (WCAG AA on white cards & #E9EDF2 surface) */
+  --error: 185 28 28; /* red-700 */
+  --success: 4 120 87; /* emerald-700 */
+  --gold: 180 83 9; /* amber-700 */
+  --research: 109 40 217; /* violet-700 */
 
   /* 0.72 → 0.85: on the deeper page grey the card fill needs to
      read as white, or the card disappears into the page.
@@ -283,7 +295,7 @@
      centers when the content fits and falls back to start-alignment
      when it overflows, so the first item can never be clipped past
      the scroll origin inside an overflow-x-auto container. Used by
-     the nav pill (Navbar.jsx), whose 8 items overflow a 390px
+     the nav pill (Navbar.jsx), whose 9 items overflow a 390px
      viewport. (Tailwind v4 ships this utility natively; this rule
      can go when the project upgrades.) */
   .justify-safe-center {
@@ -342,6 +354,44 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .card-spotlight::before {
+      display: none;
+    }
+  }
+
+  /* Featured card border spotlight — 1px radial rim highlight tracking
+     the pointer around the card edge (Linear/Vercel style). Uses CSS
+     mask-composite so only the 1px border renders. */
+  .card-border-spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(var(--accent) / 0.5),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-border-spotlight:hover::after,
+    .card-border-spotlight:focus-within::after {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-border-spotlight::after {
       display: none;
     }
   }
@@ -564,6 +614,14 @@
 }
 .hero-chevron-bob {
   animation: hero-chevron-bob 1.6s ease-in-out infinite;
+}
+@keyframes avatar-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.avatar-ring-spin {
+  animation: avatar-ring-spin 14s linear infinite;
 }
 
 /* Section scroll offset for fixed nav */

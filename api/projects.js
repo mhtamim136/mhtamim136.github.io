@@ -179,10 +179,12 @@ export default async function handler(req, res) {
       let rawRepos = [];
       let page = 1;
       let hasMore = true;
-      while (hasMore) {
+      const MAX_PAGES = 10;
+      while (hasMore && page <= MAX_PAGES) {
         const batch = await fetchJson(
           `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&page=${page}&sort=pushed&direction=desc`
         );
+        if (!Array.isArray(batch)) break;
         rawRepos = rawRepos.concat(batch);
         hasMore = batch.length === 100;
         page += 1;

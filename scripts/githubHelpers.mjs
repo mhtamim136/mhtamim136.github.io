@@ -16,12 +16,9 @@
  * their failure semantics differ (the API degrades to [] / 502,
  * the script keeps the previous snapshot and warns).
  */
-import { GITHUB_USERNAME } from '../src/utils/githubShared.js';
+import { GITHUB_USERNAME, EXCLUDED_REPOS } from '../src/utils/githubShared.js';
 
-export const EXCLUDED_REPOS = new Set([
-  'mhtamim136', // GitHub profile README repo
-  'mhtamim136.github.io', // This portfolio site itself
-]);
+export { EXCLUDED_REPOS };
 
 /* Image folders for project-card slideshows. `Project_Card` is the
    convention; `Project Card` (with a space) is accepted as a legacy

@@ -547,10 +547,15 @@ function ProjectSlideshowInner({ images, repoName }) {
           pointer handlers) then slides them through. Each cell
           clips its own image, so the split between the outgoing
           and incoming slide stays clean. */}
-        <motion.div style={{ x: trackX, marginLeft: '-100%' }} className="flex h-full w-full">
-          <div aria-hidden="true" className="h-full w-full shrink-0 overflow-hidden">
-            {cellContent(prevSrc, prevShown, false)}
-          </div>
+        <motion.div
+          style={count > 1 ? { x: trackX, marginLeft: '-100%' } : undefined}
+          className="flex h-full w-full"
+        >
+          {count > 1 && (
+            <div aria-hidden="true" className="h-full w-full shrink-0 overflow-hidden">
+              {cellContent(prevSrc, prevShown, false)}
+            </div>
+          )}
           <div
             role="button"
             tabIndex={0}
@@ -580,9 +585,11 @@ function ProjectSlideshowInner({ images, repoName }) {
           >
             {cellContent(images[index], index, true)}
           </div>
-          <div aria-hidden="true" className="h-full w-full shrink-0 overflow-hidden">
-            {cellContent(nextSrc, nextShown, false)}
-          </div>
+          {count > 1 && (
+            <div aria-hidden="true" className="h-full w-full shrink-0 overflow-hidden">
+              {cellContent(nextSrc, nextShown, false)}
+            </div>
+          )}
         </motion.div>
 
         {/* Bottom gradient so the dots stay readable on bright photos. */}
