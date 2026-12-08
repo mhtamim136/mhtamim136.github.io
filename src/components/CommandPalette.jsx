@@ -106,6 +106,21 @@ export function CommandPalette({ onClose, isDark, onThemeToggle, repos = [] }) {
           onClose();
         },
       },
+      ...(portfolio.contacts.researchGate
+        ? [
+            {
+              id: 'action-researchgate',
+              group: 'Actions',
+              label: 'Open ResearchGate profile',
+              hint: 'Publications',
+              Icon: BookOpen,
+              run: () => {
+                window.open(portfolio.contacts.researchGate, '_blank', 'noopener,noreferrer');
+                onClose();
+              },
+            },
+          ]
+        : []),
     ];
 
     const sections = portfolio.nav.map((n) => ({

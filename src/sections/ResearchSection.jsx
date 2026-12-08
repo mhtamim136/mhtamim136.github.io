@@ -213,6 +213,16 @@ function ResearchSectionInner() {
         </div>
       }
     >
+      <p className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-dim">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="inline-block h-2.5 w-1 rounded-full bg-accent/80" aria-hidden />
+          Presented / Forthcoming
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="inline-block h-2.5 w-1 rounded-full bg-research/75" aria-hidden />
+          Under review
+        </span>
+      </p>
       <ol id="research-list" className="space-y-5">
         <AnimatePresence mode="popLayout" initial={false}>
           {shownPapers.map((paper, idx) => {
@@ -235,11 +245,21 @@ function ResearchSectionInner() {
                 transition={{ delay: Math.min(idx, 3) * 0.05, duration: 0.3 }}
                 whileHover={reduceMotion || !finePointer ? undefined : { y: -4 }}
               >
-                <Card className="p-5 sm:p-6">
+                <Card className="overflow-hidden p-5 pl-6 sm:p-6 sm:pl-7">
+                  {/* Left status stripe: keeps glass surface uniform while encoding
+                      verified/accepted vs under-review state at a glance. */}
+                  <span
+                    aria-hidden
+                    className={`absolute inset-y-0 left-0 w-[3px] ${
+                      isUnderReview ? 'bg-research/75' : 'bg-accent/80'
+                    }`}
+                  />
                   <div className="flex gap-4 sm:gap-5">
                     <span
                       aria-hidden
-                      className="font-display text-xl font-semibold tabular-nums text-accent/50 sm:text-2xl"
+                      className={`font-display text-xl font-semibold tabular-nums sm:text-2xl ${
+                        isUnderReview ? 'text-research/55' : 'text-accent/55'
+                      }`}
                     >
                       {String(idx + 1).padStart(2, '0')}
                     </span>

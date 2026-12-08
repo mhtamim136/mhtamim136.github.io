@@ -1,7 +1,7 @@
 import { memo, useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { FaGithub } from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
+import { FaResearchgate, FaXTwitter } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
 import { IdCard } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
@@ -50,6 +50,13 @@ const socials = [
     label: 'GitHub profile',
     Icon: FaGithub,
     getHref: (c) => c.github,
+    external: true,
+  },
+  {
+    key: 'researchGate',
+    label: 'ResearchGate profile',
+    Icon: FaResearchgate,
+    getHref: (c) => c.researchGate,
     external: true,
   },
   {

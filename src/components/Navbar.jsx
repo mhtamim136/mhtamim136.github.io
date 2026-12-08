@@ -18,7 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
+import { FaResearchgate, FaXTwitter } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
 import { ThemeToggle, iconButtonClass } from './ThemeToggle';
 import { useHideOnScroll } from '../hooks/useHideOnScroll';
@@ -96,6 +96,13 @@ const overlaySocials = [
     label: 'GitHub profile',
     Icon: FaGithub,
     getHref: (c) => c.github,
+    external: true,
+  },
+  {
+    key: 'researchGate',
+    label: 'ResearchGate profile',
+    Icon: FaResearchgate,
+    getHref: (c) => c.researchGate,
     external: true,
   },
   {

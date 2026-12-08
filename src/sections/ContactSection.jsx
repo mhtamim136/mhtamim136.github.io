@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FaGithub, FaInstagram, FaFacebook, FaDiscord } from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
+import { FaResearchgate, FaXTwitter } from 'react-icons/fa6';
 import { FiGlobe } from 'react-icons/fi';
 import { MdEmail } from 'react-icons/md';
 import { Send, AlertCircle, ArrowLeft, Loader2, Copy, Check } from 'lucide-react';
@@ -18,11 +18,12 @@ import '../sections/HeroCtaFill.css';
 
 const socialMeta = [
   { key: 'github', label: 'GitHub', Icon: FaGithub },
-  { key: 'profileCard', label: 'Profile Card', Icon: FiGlobe },
+  { key: 'researchGate', label: 'ResearchGate', Icon: FaResearchgate },
   { key: 'x', label: 'X (Twitter)', Icon: FaXTwitter },
   { key: 'instagram', label: 'Instagram', Icon: FaInstagram },
   { key: 'facebook', label: 'Facebook', Icon: FaFacebook },
   { key: 'discord', label: 'Discord', Icon: FaDiscord },
+  { key: 'profileCard', label: 'Profile Card', Icon: FiGlobe, fullWidth: true },
 ];
 
 const listContainer = {
@@ -472,12 +473,20 @@ function ContactSectionInner() {
               whileInView="show"
               viewport={{ once: true, margin: '-40px' }}
             >
-              {socialMeta.map(({ key, label, Icon }) => {
+              {socialMeta.map(({ key, label, Icon, fullWidth }) => {
                 const href = contacts[key];
                 if (!href) return null;
                 return (
-                  <motion.li key={key} variants={listItem}>
-                    <SocialButton href={href} icon={Icon} className="w-full justify-start">
+                  <motion.li
+                    key={key}
+                    variants={listItem}
+                    className={fullWidth ? 'col-span-2' : undefined}
+                  >
+                    <SocialButton
+                      href={href}
+                      icon={Icon}
+                      className={`w-full ${fullWidth ? 'justify-center' : 'justify-start'}`}
+                    >
                       <span className="truncate">{label}</span>
                     </SocialButton>
                   </motion.li>

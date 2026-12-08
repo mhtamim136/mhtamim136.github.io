@@ -16,7 +16,7 @@ function ExperienceSectionInner() {
     <SectionWrapper
       id="experience"
       title="Experience"
-      subtitle="Academic path and how I spend my build time."
+      subtitle="Research, teaching, and hands-on technical work."
     >
       <div className="relative pl-2 sm:pl-4">
         {/* Timeline line draws top-to-bottom as the section scrolls

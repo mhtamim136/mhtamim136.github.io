@@ -1,10 +1,11 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
-import { Award, BookOpen, GraduationCap, Sparkles } from 'lucide-react';
+import { Award, BookOpen, ExternalLink, GraduationCap, Sparkles } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
 import { SectionWrapper } from '../components/SectionWrapper';
 import { Card } from '../components/Card';
 import { Tag } from '../components/Tag';
+import { externalLinkProps } from '../utils/links';
 
 /**
  * Smoothly counts a numeric metric up when scrolled into view.
@@ -39,8 +40,7 @@ function AnimatedStat({ to, decimals = 0, suffix = '' }) {
 }
 
 function AboutSectionInner() {
-  const { about, institution, education, certifications, currentlyLearning, research, honors } =
-    portfolio;
+  const { about, education, certifications, currentlyLearning, research, honors } = portfolio;
   const reduceMotion = useReducedMotion() ?? false;
   const firstAuthorCount = research.filter((p) => p.role.toLowerCase().includes('1st')).length;
 
@@ -55,7 +55,7 @@ function AboutSectionInner() {
     <SectionWrapper
       id="about"
       title="About me"
-      subtitle="Background, academic focus, and what I am exploring."
+      subtitle="Background, education, and what I am exploring."
     >
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Main narrative + live key metrics */}
@@ -64,16 +64,16 @@ function AboutSectionInner() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7"
+          className="lg:col-span-6"
         >
           <Card className="flex h-full flex-col justify-between p-6 sm:p-8">
             <p className="text-sm leading-relaxed text-subtle sm:text-base">{about}</p>
 
-            <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-glass/[0.06] pt-6 sm:grid-cols-4">
+            <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-glass/[0.06] pt-6">
               {stats.map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-xl border border-glass/[0.08] bg-glass/[0.03] px-3 py-2.5"
+                  className="rounded-xl border border-glass/[0.08] bg-glass/[0.03] px-3.5 py-3"
                 >
                   <dt className="text-[0.6875rem] font-medium uppercase tracking-wider text-muted-dim">
                     {s.label}
@@ -87,13 +87,13 @@ function AboutSectionInner() {
           </Card>
         </motion.div>
 
-        {/* Academic & Certification Bento Card */}
+        {/* Education Timeline (BSc, HSC, SSC) & Certification Bento Card */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.35, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5"
+          className="lg:col-span-6"
         >
           <Card className="flex h-full flex-col justify-between gap-5 p-6 sm:p-8">
             <div>
@@ -101,13 +101,41 @@ function AboutSectionInner() {
                 <GraduationCap className="h-4 w-4" aria-hidden />
                 Education
               </div>
-              <h3 className="mt-2 font-display text-base font-semibold text-heading sm:text-lg">
-                {education.degree}
-              </h3>
-              <p className="mt-1 text-sm text-muted">{institution}</p>
-              <p className="mt-2 text-xs text-muted-dim">
-                {education.expected} · {education.credits}
-              </p>
+
+              <ol className="relative mt-4 space-y-4 border-l border-glass/15 pl-4">
+                {education.map((edu, idx) => (
+                  <li key={edu.degree} className="relative">
+                    <span
+                      aria-hidden
+                      className={`absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full border-2 bg-surface ${
+                        idx === 0 ? 'border-accent shadow-accent-glow' : 'border-glass/40'
+                      }`}
+                    />
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                      <h3 className="font-display text-sm font-semibold text-heading sm:text-[0.9375rem]">
+                        {edu.degree}
+                      </h3>
+                      <span className="font-mono text-[0.6875rem] font-medium text-accent/65">
+                        {edu.duration}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-muted sm:text-sm">
+                      {edu.url ? (
+                        <a
+                          {...externalLinkProps(edu.url)}
+                          className="inline-flex items-center gap-1 underline decoration-glass/25 underline-offset-2 transition-colors hover:text-accent hover:decoration-accent/60"
+                        >
+                          {edu.institution}
+                          <ExternalLink className="h-3 w-3 shrink-0 opacity-75" aria-hidden />
+                        </a>
+                      ) : (
+                        edu.institution
+                      )}
+                    </p>
+                    {edu.detail && <p className="mt-0.5 text-xs text-muted-dim">{edu.detail}</p>}
+                  </li>
+                ))}
+              </ol>
             </div>
 
             {Array.isArray(certifications) && certifications.length > 0 && (

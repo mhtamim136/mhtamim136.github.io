@@ -11,12 +11,28 @@ export const portfolio = {
     'I am Murad Hasan Tamim, a final-year CSE student at AIUB majoring in Information Systems. Alongside building practical web and desktop applications with Java, C#, PHP, and R, I conduct applied research in machine learning, computer vision, dataset integrity, and AI governance.',
   location: 'Dhaka, Bangladesh',
   institution: 'American International University-Bangladesh',
-  education: {
-    degree: 'BSc in CSE (Information Systems)',
-    expected: 'Expected 2027',
-    cgpa: '3.85 / 4.00',
-    credits: '125 completed · 15 in progress',
-  },
+  education: [
+    {
+      degree: 'BSc in CSE (Information Systems)',
+      institution: 'American International University-Bangladesh (AIUB)',
+      duration: '2023 – Present (Expected 2027)',
+      detail: 'CGPA 3.85 / 4.00 · 125 credits completed, 15 in progress',
+    },
+    {
+      degree: 'Higher Secondary Certificate (HSC) — Science',
+      institution: 'Collectorate School & College, Rangpur',
+      url: 'http://cscr.edu.bd/',
+      duration: '2022',
+      detail: 'GPA 5.00 / 5.00',
+    },
+    {
+      degree: 'Secondary School Certificate (SSC) — Science',
+      institution: 'Pirganj Pilot High School, Thakurgaon',
+      url: 'https://pphs1907.edu.bd/',
+      duration: '2020',
+      detail: 'GPA 5.00 / 5.00',
+    },
+  ],
   certifications: ['IT Essentials (Student Level) — Cisco Networking Academy'],
   currentlyLearning: [
     'Machine Learning',
@@ -122,22 +138,21 @@ export const portfolio = {
 
   experience: [
     {
+      role: 'Student Researcher',
+      company: 'AIUB · Undergraduate Research',
+      duration: '2025 – Present',
+      points: [
+        'Conducting applied research in AI governance, computer vision, medical imaging dataset integrity, and embedded systems',
+        'Authored and co-authored 6 conference papers (4 as 1st Author), including 3 accepted/presented and 3 under review',
+        'Earned Best Poster Award (2nd Place, Track 4) at ICCTASS 2025, AIUB',
+      ],
+    },
+    {
       role: 'Private Tutor – Programming & Mathematics',
       company: 'Self-employed',
       duration: '2024 – Present',
       points: [
         'Teaching university students Java, Data Structures, and mathematics with focus on fundamentals and problem solving',
-      ],
-    },
-    {
-      role: 'BSc in CSE (Information Systems)',
-      company: 'AIUB · CGPA 3.85 / 4.00',
-      duration: '2023 – Present',
-      points: [
-        'Completed 125 credits (15 in progress), maintaining Dean’s List academic standing (Fall 2024–2025)',
-        'Building a strong foundation in data structures, object-oriented programming, and software engineering',
-        'Developing practical applications using Java, C#, PHP, R, and SQL databases (Oracle DB, SQL Server, MySQL)',
-        'Conducting undergraduate research in machine learning, computer vision, dataset integrity, and embedded systems',
       ],
     },
   ],
@@ -302,6 +317,7 @@ export const portfolio = {
   contacts: {
     email: 'mhtamim136@gmail.com',
     github: 'https://github.com/mhtamim136',
+    researchGate: 'https://www.researchgate.net/profile/Md-Murad-Hasan-4',
     profileCard: 'https://mhtamim136.github.io/profile-card/',
     facebook: 'https://www.facebook.com/mhtamim136/',
     instagram: 'https://www.instagram.com/mhtamim136',

@@ -4,7 +4,7 @@
 
 ## About
 
-- [About Murad Hasan Tamim](https://mhtamim136.vercel.app/#about): Final-year BSc in CSE (Information Systems) student at AIUB (CGPA 3.85/4.00, Expected 2027); Cisco IT Essentials certified.
+- [About Murad Hasan Tamim](https://mhtamim136.vercel.app/#about): Final-year BSc in CSE (Information Systems) student at AIUB (CGPA 3.85/4.00, Expected 2027); HSC (Science, GPA 5.00/5.00) from Collectorate School & College, Rangpur; SSC (Science, GPA 5.00/5.00) from Pirganj Pilot High School, Thakurgaon; Cisco IT Essentials certified.
 - [Resume (PDF)](https://mhtamim136.vercel.app/Resume/Resume-MHTamim.pdf): Murad's resume.
 - [GitHub profile](https://github.com/mhtamim136): All public repositories and code.
 
@@ -40,7 +40,7 @@
 
 ## Experience
 
-- [Experience](https://mhtamim136.vercel.app/#experience): BSc in CSE (Information Systems) at AIUB (2023 – Present, CGPA 3.85/4.00) and Private Tutor in Programming and Mathematics (Self-employed, 2024 – Present).
+- [Experience](https://mhtamim136.vercel.app/#experience): Student Researcher at AIUB (2025 – Present, 6 conference papers) and Private Tutor in Programming and Mathematics (Self-employed, 2024 – Present).
 
 ## Services
 
@@ -51,6 +51,7 @@
 - [Contact](https://mhtamim136.vercel.app/#contact): Open to internships, research collaboration, and project work.
 - Email: mhtamim136@gmail.com
 - [GitHub](https://github.com/mhtamim136)
+- [ResearchGate](https://www.researchgate.net/profile/Md-Murad-Hasan-4)
 - [Profile Card](https://mhtamim136.github.io/profile-card/)
 - [X (Twitter)](https://x.com/mhtamim136)
 - [Instagram](https://www.instagram.com/mhtamim136)
