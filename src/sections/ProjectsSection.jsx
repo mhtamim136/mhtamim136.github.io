@@ -489,15 +489,13 @@ const FeaturedProjectCard = memo(function FeaturedProjectCard({ repo, index }) {
         whileHover={reduceMotion || !finePointer ? undefined : { y: -6 }}
         transition={{ duration: 0.3 }}
       >
-        {/* Featured eyebrow (D4): the only Featured-vs-More marker
-            used to be a 2px top border in light mode only — invisible
-            in dark mode. Same small-caps meta-label style as the
-            card's own Problem/Overview label below. */}
-        <p className="text-xs font-medium uppercase tracking-wider text-muted-dim">Featured</p>
-
         {Array.isArray(repo.images) && repo.images.length > 0 && (
           <ProjectSlideshow images={repo.images} repoName={repo.name} />
         )}
+
+        {/* Featured eyebrow (D4): placed after the flush-top slideshow so
+            it is never overlapped by the slideshow's negative top margin. */}
+        <p className="mb-1.5 text-xs font-medium uppercase tracking-wider text-accent/70">Featured</p>
 
         {/* Title + tech pills — W25: the shared LanguagePills
             with the resolved `tech` array, not a second copy of

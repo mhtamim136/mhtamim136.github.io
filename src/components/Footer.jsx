@@ -115,7 +115,7 @@ function FooterInner() {
         >
           <h2
             ref={statementRef}
-            className="font-display text-4xl font-bold leading-[1.6] tracking-tight text-heading sm:text-5xl lg:text-6xl"
+            className="font-display text-4xl font-bold leading-[1.25] tracking-tight text-heading sm:text-5xl sm:leading-[1.25] lg:text-6xl lg:leading-[1.25]"
           >
             {statementInView ? (
               <BlurWords words={statementWords} />

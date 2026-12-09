@@ -94,7 +94,7 @@ export function FitImage({ src, alt, objectPosition, imgClassName = '', onError,
         loading="eager"
         decoding="async"
         draggable={false}
-        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover blur-xl brightness-[0.85]"
+        className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-45 blur-2xl saturate-125"
         style={style}
       />
       {/* Load-reveal wrapper (anim #2): fades + settles the main

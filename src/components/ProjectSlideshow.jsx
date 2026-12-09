@@ -520,12 +520,13 @@ function ProjectSlideshowInner({ images, repoName }) {
 
   return (
     <>
-      <div
-        ref={containerRef}
-        role="region"
-        aria-roledescription="carousel"
-        aria-label={`${repoName} screenshots`}
-        className="group relative -mx-6 -mt-6 mb-6 aspect-[16/9] touch-pan-y overflow-hidden sm:-mx-7 sm:-mt-7"
+      <div className="-mx-6 -mt-6 mb-5 sm:-mx-7 sm:-mt-7">
+        <div
+          ref={containerRef}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={`${repoName} screenshots`}
+          className="group relative aspect-[16/9] touch-pan-y overflow-hidden"
         /* Hover-pause is mouse-only: a touch tap fires an emulated
          mousemove that never leaves, so onMouseEnter would stick
          hoverPaused on and auto-advance would never resume until
@@ -592,14 +593,6 @@ function ProjectSlideshowInner({ images, repoName }) {
           )}
         </motion.div>
 
-        {/* Bottom gradient so the dots stay readable on bright photos. */}
-        {showControls && (
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/55 to-transparent"
-            aria-hidden
-          />
-        )}
-
         {/* Subtle enlarge icon cue on slideshow */}
         <span
           aria-hidden
@@ -637,12 +630,15 @@ function ProjectSlideshowInner({ images, repoName }) {
           </>
         )}
 
-        {/* Dots — sliding window of up to 7 dots so 15+ image slideshows
-          stay clean on mobile while the counter chip shows exact index. */}
+        </div>
+
+        {/* Dots strip — positioned cleanly below the 16:9 image frame so dots
+          never obscure bottom captions or HUD controls inside screenshots. */}
         {showControls && (
           <div
-            className="absolute inset-x-0 bottom-1 flex justify-center gap-0.5"
+            role="group"
             aria-label="Choose image"
+            className="flex items-center justify-center gap-0.5 border-b border-glass/[0.06] bg-glass/[0.02] py-1.5"
           >
             {(() => {
               const MAX_DOTS = 7;
@@ -679,8 +675,8 @@ function ProjectSlideshowInner({ images, repoName }) {
                         i === index
                           ? 'w-4 bg-accent'
                           : isEdge
-                            ? 'w-1 bg-white/40 group-hover:bg-white'
-                            : 'w-1.5 bg-white/60 group-hover:bg-white'
+                            ? 'w-1 bg-heading/20 group-hover:bg-heading/55'
+                            : 'w-1.5 bg-heading/30 group-hover:bg-heading/65'
                       }`}
                     />
                   </button>

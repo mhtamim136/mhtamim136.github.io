@@ -233,6 +233,16 @@
     background: rgb(var(--accent) / 0.25);
     color: rgb(var(--heading));
   }
+
+  /* Hide native browser clear/search icons so only the themed React clear button appears */
+  input[type='search']::-webkit-search-decoration,
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-results-button,
+  input[type='search']::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
 }
 
 /* ─── Utility layer ─────────────────────────────────────────────── */
@@ -245,7 +255,7 @@
     border-color: var(--card-border);
   }
 
-  /* Gradient text for the hero name */
+  /* Gradient text for the hero name & footer CTA (extra bottom pad protects descenders under background-clip: text) */
   .text-gradient {
     background: linear-gradient(
       to right,
@@ -256,6 +266,8 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
   }
 
   /* Background grid */
